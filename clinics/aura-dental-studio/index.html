@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aura Dental &amp; Smile Architecture | Cosmetic Dentistry, Aligners &amp; Implants</title>
+  <meta name="description" content="Specialist MDS dentistry in Powai &amp; Thane: putty-free 3D clear aligners, porcelain veneers, guided dental implants, and 7-step Class-B sterilization.">
+  <meta name="theme-color" content="#F7FAFC">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aura Dental &amp; Smile Architecture">
+  <meta property="og:description" content="3D clear aligners, porcelain veneers, guided dental implants, and Class-B sterilization in Powai &amp; Thane.">
+  <meta property="og:image" content="images/hero-dental-web.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Aura Dental & Smile Architecture",
+    "telephone": "+912249083100",
+    "address": { "@type": "PostalAddress", "streetAddress": "Hiranandani Gardens, Powai", "addressLocality": "Mumbai", "addressRegion": "MH", "addressCountry": "IN" }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2947'/%3E%3Cpath d='M22 18c-5 0-8 4-8 10 0 7 4 19 8 19 3 0 4-7 10-7s7 7 10 7c4 0 8-12 8-19 0-6-3-10-8-10-4 0-6 2-10 2s-6-2-10-2z' fill='%23F7FAFC'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="Aura Dental Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 4c-2.5 0-4 2.2-4 5.5C3 14 5.5 21 8 21c1.6 0 2.3-4.2 4-4.2s2.4 4.2 4 4.2c2.5 0 5-7 5-11.5C21 6.2 19.5 4 17 4c-2 0-3.3 1.1-5 1.1S9 4 7 4z"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <b>Aura Dental</b>
+          <small>Smile Architecture</small>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#specialists" class="nav-link">Our Doctors</a>
+        <div class="nav-drop-wrap">
+          <a href="#treatments" class="nav-link">
+            Specialties
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <div class="nav-drop" role="menu">
+            <a href="#treatments" class="drop-item" data-jump-filter="ortho">
+              <small>Orthodontics</small>
+              <strong>3D Clear Aligners</strong>
+              <span>Putty-free scan &amp; Day-1 smile simulation</span>
+            </a>
+            <a href="#treatments" class="drop-item" data-jump-filter="cosmetic">
+              <small>Smile Aesthetics</small>
+              <strong>Porcelain Veneers &amp; Whitening</strong>
+              <span>Enamel-preserving ceramic artistry</span>
+            </a>
+            <a href="#treatments" class="drop-item" data-jump-filter="implants">
+              <small>Implantology &amp; Micro-Endo</small>
+              <strong>Guided Keyhole Implants &amp; RCT</strong>
+              <span>CBCT planned, buffered painless care</span>
+            </a>
+            <a href="#treatments" class="drop-item" data-jump-filter="preventive">
+              <small>Preventive Care</small>
+              <strong>Swiss Airflow Biofilm Spa</strong>
+              <span>Warm-water gentle hygiene without scraping</span>
+            </a>
+          </div>
+        </div>
+        <a href="#planner" class="nav-link">Fee &amp; EMI Planner</a>
+        <a href="#sterilization" class="nav-link">Sterilization</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#planner" class="btn btn-outline btn-sm hide-mob">0% EMI Planner</a>
+        <a href="#book" class="btn btn-navy btn-sm">Book Visit</a>
+        <button type="button" class="menu-btn" id="mobMenuBtn" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-family:var(--serif);font-size:1.5rem">Aura Dental</strong>
+      <button type="button" id="mobCloseBtn" aria-label="Close menu" style="width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);display:grid;place-items:center;color:#fff">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="mob-nav-list">
+      <a href="#specialists" data-mob-link>MDS Specialists <span>01</span></a>
+      <a href="#treatments" data-mob-link>Dental Specialties <span>02</span></a>
+      <a href="#planner" data-mob-link>Fee &amp; EMI Planner <span>03</span></a>
+      <a href="#sterilization" data-mob-link>Class-B Sterilization <span>04</span></a>
+      <a href="#book" data-mob-link>Book Appointment <span>05</span></a>
+    </nav>
+    <div style="font-size:0.86rem;color:#B4C8DE">
+      Powai &amp; Thane West · Same-Day Toothache Slots Available
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ===================== 1. HERO ===================== -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal in">
+          <span class="pill-eyebrow">3D Digital Smile Studio · Powai &amp; Thane</span>
+          <h1>Confident smiles engineered with <em>gentle precision.</em></h1>
+          <p class="hero-lead">
+            Putty-free 3D intraoral scanning, computer-guided implants, and transparent MDS specialist care inside a serene, Class-B sterile dental suite.
+          </p>
+          <div class="hero-ctas">
+            <a href="#book" class="btn btn-navy">Book Dental Checkup</a>
+            <a href="#planner" class="btn btn-outline">Estimate Treatment &amp; EMI</a>
+          </div>
+        </div>
+
+        <aside class="scan-card reveal in" aria-label="3D Intraoral Scan Overview">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <span class="pill-eyebrow">Digital Smile Blueprint</span>
+            <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted)">±0.02mm Optical Scan</span>
+          </div>
+          <div class="scan-stage scan-photo">
+            <img src="images/hero-dental-web.jpg" alt="Aura Dental modern white and navy clinical treatment suite" loading="eager" decoding="async">
+            <span class="scan-chip">Zero Putty · Same-Day Preview</span>
+          </div>
+          <div class="scan-metrics">
+            <div class="scan-metric"><b>15 Min</b><span>3D Scan</span></div>
+            <div class="scan-metric"><b>0% EMI</b><span>Flexible Plans</span></div>
+            <div class="scan-metric"><b>Pain-Free</b><span>Micro-Dosing</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="wrap metrics-grid" id="metricsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. ABOUT & MDS SPECIALISTS ===================== -->
+    <section class="section" id="specialists">
+      <div class="wrap">
+        <div class="spec-split reveal">
+          <div class="sec-head" style="margin-bottom:0">
+            <span class="pill-eyebrow">01 / About Our Specialists</span>
+            <h2 class="h2" style="margin-top:10px">MDS Specialists Working Together <em>Under One Roof</em></h2>
+            <p>No shuttling between clinics—prosthodontic, orthodontic, and endodontic specialists collaborate over one shared 3D digital scan of your smile.</p>
+          </div>
+          <figure class="smile-portrait">
+            <img src="images/smile-care-web.jpg" alt="Smiling dental patient after aligner and whitening care at Aura Dental" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="doctors-grid" id="doctorsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. SPECIALTIES DIRECTORY ===================== -->
+    <section class="section section--ice" id="treatments">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="pill-eyebrow">02 / Dental Specialties</span>
+          <h2 class="h2" style="margin-top:10px">Comprehensive Care With <em>Transparent Protocols</em></h2>
+        </div>
+
+        <div class="filter-rail reveal" role="tablist">
+          <button type="button" class="f-tab active" data-filter="all">All Procedures</button>
+          <button type="button" class="f-tab" data-filter="ortho">Clear Aligners</button>
+          <button type="button" class="f-tab" data-filter="cosmetic">Cosmetic &amp; Whitening</button>
+          <button type="button" class="f-tab" data-filter="implants">Implants &amp; RCT</button>
+          <button type="button" class="f-tab" data-filter="preventive">Hygiene Spa</button>
+        </div>
+
+        <div class="tx-grid reveal" id="txGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. INTERACTIVE SMILE & EMI PLANNER ===================== -->
+    <section class="section" id="planner">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="pill-eyebrow">03 / Interactive Cost &amp; EMI Estimator</span>
+          <h2 class="h2" style="margin-top:10px">Transparent Smile Planning <em>Before You Book</em></h2>
+        </div>
+
+        <div class="planner-card reveal">
+          <div>
+            <div>
+              <span style="font-family:var(--mono);font-size:0.72rem;color:#7EE3D6">01 / SELECT TREATMENT</span>
+              <div class="p-pills">
+                <button type="button" class="p-btn active" data-ptx="aligners">Clear Aligners</button>
+                <button type="button" class="p-btn" data-ptx="veneers">Porcelain Veneers</button>
+                <button type="button" class="p-btn" data-ptx="implants">Guided Implant</button>
+                <button type="button" class="p-btn" data-ptx="rct">Microscope RCT</button>
+              </div>
+            </div>
+            <div style="margin-top:20px">
+              <span style="font-family:var(--mono);font-size:0.72rem;color:#7EE3D6">02 / SCOPE</span>
+              <div class="p-pills">
+                <button type="button" class="p-btn active" data-pscope="base">Single Arch / Unit</button>
+                <button type="button" class="p-btn" data-pscope="full">Full Smile / Dual Arch</button>
+              </div>
+            </div>
+            <div style="margin-top:20px">
+              <span style="font-family:var(--mono);font-size:0.72rem;color:#7EE3D6">03 / 0% INTEREST EMI TENURE</span>
+              <div class="p-pills">
+                <button type="button" class="p-btn" data-pmonths="6">6 Months</button>
+                <button type="button" class="p-btn active" data-pmonths="12">12 Months</button>
+                <button type="button" class="p-btn" data-pmonths="18">18 Months</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="planner-output">
+            <span class="pill-eyebrow" id="estTxName">Clear Aligners</span>
+            <div>
+              <small style="font-size:0.76rem;color:var(--muted);display:block">INDICATIVE TOTAL INVESTMENT</small>
+              <div class="est-price" id="estTotal">₹68,000</div>
+            </div>
+            <div class="est-row"><span>0% Monthly EMI</span><strong id="estEmi" style="color:var(--teal)">₹5,667 / mo</strong></div>
+            <div class="est-row"><span>Clinic Check-Ins</span><strong id="estVisits">Every 6 Weeks</strong></div>
+            <div class="est-row" style="border-bottom:0"><span>Typical Timeline</span><strong id="estDuration">6–10 Months</strong></div>
+            <a href="#book" class="btn btn-navy" style="width:100%">Book Exact Scan &amp; Written Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. STERILIZATION & TECH ===================== -->
+    <section class="section section--ice" id="sterilization">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="pill-eyebrow">04 / Comfort &amp; Sterilization</span>
+          <h2 class="h2" style="margin-top:10px">Built To Put Dental Anxiety <em>At Ease</em></h2>
+        </div>
+        <div class="tech-grid reveal">
+          <div class="tech-tabs" id="techTabs"></div>
+          <div class="tech-detail" id="techDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. REVIEWS & FAQ ===================== -->
+    <section class="section" id="reviews">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="pill-eyebrow">05 / Verified Patient Stories</span>
+          <h2 class="h2" style="margin-top:10px">Rated <em>4.9 ★</em> Across 780+ Visits</h2>
+        </div>
+        <div class="reviews-grid reveal" id="reviewsGrid"></div>
+
+        <div class="sec-head reveal" style="margin-top:58px">
+          <span class="pill-eyebrow">06 / Common Questions</span>
+          <h2 class="h2" style="margin-top:10px">Before Your Dental <em>Appointment</em></h2>
+        </div>
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. APPOINTMENT DESK ===================== -->
+    <section class="section" id="book" style="padding-top:12px">
+      <div class="wrap">
+        <div class="appt-wrap reveal">
+          <div>
+            <span class="pill-eyebrow" style="background:rgba(255,255,255,0.12);color:#7EE3D6">07 / Book Clinic Visit</span>
+            <h2 class="h2" style="color:#FFFFFF;margin-top:10px">Schedule Your Calm, <em>No-Rush</em> Visit</h2>
+            <p style="color:#B4C8DE;margin-top:14px">
+              Same-day pain-urgency slots and weekend aligner checks available. Receive written digital estimates before starting any procedure.
+            </p>
+            <div class="clinic-box">
+              <small>Powai Galleria Clinic</small>
+              <strong>Unit 204, Emerald Wing, Hiranandani Gardens, Powai</strong>
+            </div>
+            <div class="clinic-box">
+              <small>Thane West Flagship</small>
+              <strong>Ground Floor, Courtyard Arcade, Pokhran Road 2, Thane</strong>
+            </div>
+            <div class="clinic-box">
+              <small>Hours &amp; Emergency Desk</small>
+              <strong>Mon – Sat · 10:00 AM – 8:30 PM · +91 22 4908 3100</strong>
+            </div>
+          </div>
+
+          <form class="appt-form" id="apptForm" novalidate>
+            <h3 style="font-family:var(--serif);font-size:1.7rem;font-weight:400">Book Dental Appointment</h3>
+            <div class="form-row-2">
+              <div>
+                <label class="f-label" for="apptName">Patient Name *</label>
+                <input type="text" class="f-input" id="apptName" placeholder="e.g. Rohan Mehta" required>
+              </div>
+              <div>
+                <label class="f-label" for="apptPhone">Mobile / WhatsApp *</label>
+                <input type="tel" class="f-input" id="apptPhone" placeholder="+91 98XXX XXXXX" required>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="f-label" for="apptBranch">Clinic Location</label>
+                <select class="f-input" id="apptBranch">
+                  <option>Powai (Hiranandani Gardens)</option>
+                  <option>Thane West (Pokhran Rd 2)</option>
+                </select>
+              </div>
+              <div>
+                <label class="f-label" for="apptUrgency">Visit Type</label>
+                <select class="f-input" id="apptUrgency">
+                  <option>Planned Consultation / Scan</option>
+                  <option>Same-Day Toothache / Emergency</option>
+                  <option>Second Opinion</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="f-label" for="apptTx">Treatment Interest</label>
+                <select class="f-input" id="apptTx">
+                  <option>Routine Checkup &amp; Airflow</option>
+                  <option>3D Clear Aligner Therapy</option>
+                  <option>Ultra-Thin Porcelain Veneers</option>
+                  <option>Guided Keyhole Implants</option>
+                  <option>Desensitizing LED Whitening</option>
+                  <option>Single-Sitting Microscopic RCT</option>
+                </select>
+              </div>
+              <div>
+                <label class="f-label" for="apptDate">Preferred Date</label>
+                <input type="date" class="f-input" id="apptDate">
+              </div>
+            </div>
+            <div>
+              <span class="f-label">Time Window</span>
+              <div class="slot-pills">
+                <button type="button" class="slot-btn active" data-slot="11:00 AM">11:00 AM</button>
+                <button type="button" class="slot-btn" data-slot="01:00 PM">01:00 PM</button>
+                <button type="button" class="slot-btn" data-slot="05:00 PM">05:00 PM</button>
+                <button type="button" class="slot-btn" data-slot="07:00 PM">07:00 PM</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-wa" style="width:100%">Confirm Slot via WhatsApp</button>
+            <p id="apptStatus" style="font-size:0.8rem;min-height:1.2em;text-align:center"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <strong style="font-family:var(--serif);font-size:1.45rem;color:var(--navy)">Aura Dental &amp; Smile Architecture</strong>
+        <p style="margin-top:8px;max-width:38ch">3D digital orthodontics, microscope endodontics, and painless implant care across Powai and Thane.</p>
+      </div>
+      <div>
+        <strong style="color:var(--navy);display:block;margin-bottom:8px">Specialties</strong>
+        <div style="display:grid;gap:6px">
+          <a href="#treatments">Clear Aligners</a>
+          <a href="#treatments">Porcelain Veneers</a>
+          <a href="#treatments">Guided Implants</a>
+          <a href="#planner">0% EMI Calculator</a>
+        </div>
+      </div>
+      <div>
+        <strong style="color:var(--navy);display:block;margin-bottom:8px">Clinic Desk</strong>
+        <p>care@auradental.in<br>+91 22 4908 3100<br>Mon–Sat · 10 AM – 8:30 PM</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mob-dock">
+    <a href="tel:+912249083100" class="btn btn-outline" style="min-height:42px;padding:8px">Call Desk</a>
+    <a href="#book" class="btn btn-wa" style="min-height:42px;padding:8px">Book Visit</a>
+  </div>
+
+  <div class="drawer-backdrop" id="txDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="pill-eyebrow" id="drawerCat">Procedure</span>
+        <button type="button" id="drawerCloseBtn" aria-label="Close details" style="width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center">✕</button>
+      </div>
+      <div>
+        <h3 style="font-family:var(--serif);font-size:2.1rem;font-weight:400;line-height:1.05" id="drawerTitle"></h3>
+        <p style="font-family:var(--mono);font-size:0.76rem;color:var(--teal);margin-top:6px" id="drawerMeta"></p>
+      </div>
+      <p style="font-size:0.94rem;color:var(--ink-soft)" id="drawerSummary"></p>
+      <div>
+        <strong style="font-size:0.84rem;display:block;margin-bottom:8px">Clinical Workflow</strong>
+        <ul class="drawer-list" id="drawerSteps"></ul>
+      </div>
+      <div style="background:var(--ice);padding:14px;border-radius:14px;font-size:0.86rem">
+        <strong>Best Suited For:</strong> <span id="drawerIdeal"></span>
+      </div>
+      <button type="button" class="btn btn-navy" id="drawerBookBtn" style="margin-top:auto">Book This Procedure →</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

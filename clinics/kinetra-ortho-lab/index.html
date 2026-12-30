@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kinetra — Spine, Sports Medicine &amp; Orthopedic Lab</title>
+  <meta name="description" content="Kinetra is a modern orthopedic, spine, and sports medicine clinic in Koregaon Park, Pune offering 3D gait diagnostics, ultrasound-guided biologics, and non-surgical-first rehabilitation.">
+  <meta name="theme-color" content="#F5F6F4">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230B1117'/%3E%3Cpath d='M21 16v32M21 32l19-16M29 26l14 22' stroke='%23FFFFFF' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%231B4BFF'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+
+  <!-- Floating Architectural Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap">
+      <div class="nav-shell">
+        <a href="#top" class="brand" aria-label="Kinetra Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 5v14M7 12l9-7M11 9.5L17 19"/>
+            </svg>
+          </span>
+          <span class="brand-text">KINETRA</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#pain-map">Pain Map</a>
+          <a href="#technology">Diagnostics</a>
+          <a href="#recovery">Outcomes</a>
+          <a href="#specialists">Specialists</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <span class="status-pill" aria-label="Clinic hours">Mon–Sat · 8 AM–8 PM</span>
+          <button type="button" class="pass-btn" data-open-pass aria-label="View saved bookings">
+            <span>My Pass</span>
+            <span class="pass-count" id="passCount" data-count="0"></span>
+          </button>
+          <button type="button" class="btn btn--primary btn--sm nav-book-desktop magnetic" data-open-booking>
+            <span>Book Visit</span>
+          </button>
+          <button type="button" class="menu-toggle" id="menuOpenBtn" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 8h16M4 16h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <span class="brand-text" style="color:#fff;">KINETRA · PUNE</span>
+      <button type="button" class="mobile-menu-close" id="menuCloseBtn" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu-links" aria-label="Mobile menu">
+      <a href="#pain-map">Pain Map <span>01</span></a>
+      <a href="#technology">Diagnostics <span>02</span></a>
+      <a href="#recovery">Outcomes <span>03</span></a>
+      <a href="#pathways">Pathways <span>04</span></a>
+      <a href="#specialists">Specialists <span>05</span></a>
+      <a href="#faq">FAQ <span>06</span></a>
+    </nav>
+    <div>
+      <button type="button" class="btn btn--cobalt btn--block" data-open-booking>Book 45-Min Assessment</button>
+      <p class="mono" style="font-size:11px; color:var(--dark-muted); margin-top:14px; text-align:center;">
+        Koregaon Park, Pune · Demo Preview
+      </p>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ================= HERO (FULL-BLEED ARCHITECTURAL) ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-media" id="heroBgMedia" aria-hidden="true">
+        <img src="images/hero-wide.jpg" alt="">
+      </div>
+      <div class="hero-bg-veil" aria-hidden="true"></div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow hero-eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            Koregaon Park, Pune · Spine, Sports &amp; Ortho Lab
+          </span>
+
+          <h1 class="hero-title">
+            <span class="mask-line"><span style="--d:40ms">Move without</span></span>
+            <span class="mask-line"><span style="--d:140ms"><em class="serif-em">compromise.</em></span></span>
+          </h1>
+
+          <p class="hero-sub">
+            Precision orthopedic diagnostics, 3D gait capture, and non-surgical-first rehabilitation built around one goal: restoring how your body actually moves.
+          </p>
+
+          <div class="hero-ctas">
+            <button type="button" class="btn btn--cobalt magnetic" data-open-booking>
+              <span>Book Assessment</span>
+              <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+            <a href="#pain-map" class="btn btn--ghost">
+              <span>Explore Pain Map</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-dock" aria-label="Key clinical standards">
+          <div class="hero-dock-item">
+            <strong>45 min</strong>
+            <span>First evaluation</span>
+          </div>
+          <div class="hero-dock-item">
+            <strong>₹1,200</strong>
+            <span>Transparent fee</span>
+          </div>
+          <div class="hero-dock-item">
+            <strong>92%</strong>
+            <span>Resolved conservatively</span>
+          </div>
+          <div class="hero-dock-wave" aria-hidden="true">
+            <span class="mono">Gait Sync · 240Hz</span>
+            <svg class="gait-wave" viewBox="0 0 180 32" preserveAspectRatio="none">
+              <path d="M0 18 C14 18 18 8 28 8 C38 8 42 26 52 26 C62 26 68 4 80 4 C92 4 98 22 110 22 C122 22 128 11 140 11 C152 11 160 19 180 17" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sculpted Hero → Marquee Transition -->
+      <div class="seam seam--hero-out" aria-hidden="true">
+        <svg viewBox="0 0 1440 88" preserveAspectRatio="none">
+          <path class="seam-fill-dark" d="M0,58 C340,4 780,86 1440,22 L1440,88 L0,88 Z" />
+          <path class="seam-stroke-cobalt" pathLength="100" d="M0,58 C340,4 780,86 1440,22" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ================= MARQUEE RIBBON ================= -->
+    <div class="marquee" aria-label="Clinical capabilities">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">3D Optical Gait Lab</span>
+          <span class="marquee-item">Ultrasound-Guided PRP</span>
+          <span class="marquee-item">Robotic Spine Decompression</span>
+          <span class="marquee-item">ACL Return-to-Sport</span>
+          <span class="marquee-item">Focused Shockwave Therapy</span>
+          <span class="marquee-item">Same-Day Digital Imaging</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">3D Optical Gait Lab</span>
+          <span class="marquee-item">Ultrasound-Guided PRP</span>
+          <span class="marquee-item">Robotic Spine Decompression</span>
+          <span class="marquee-item">ACL Return-to-Sport</span>
+          <span class="marquee-item">Focused Shockwave Therapy</span>
+          <span class="marquee-item">Same-Day Digital Imaging</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sculpted Marquee → Metrics Curve -->
+    <div class="seam seam--dark-to-light" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path class="seam-ghost-cobalt" d="M0,0 L1440,0 L1440,34 C1040,82 420,-4 0,48 Z" />
+        <path class="seam-fill-bg" d="M0,56 C410,6 990,82 1440,26 L1440,72 L0,72 Z" />
+        <path class="seam-stroke-cobalt seam-draw" pathLength="100" d="M0,56 C410,6 990,82 1440,26" />
+      </svg>
+    </div>
+
+    <!-- ================= PROOF METRICS ================= -->
+    <section class="metrics-band" aria-label="Clinical outcomes summary">
+      <div class="wrap">
+        <div class="metrics-grid">
+          <div class="metric-cell k-reveal">
+            <div class="metric-num" data-count-to="14200" data-suffix="+">14,200<span>+</span></div>
+            <div class="metric-label">Biomechanical assessments</div>
+            <div class="metric-sub">Spine, knee &amp; shoulder</div>
+          </div>
+          <div class="metric-cell k-reveal" style="--delay:70ms">
+            <div class="metric-num" data-count-to="92" data-suffix="%">92<span>%</span></div>
+            <div class="metric-label">Avoided unnecessary surgery</div>
+            <div class="metric-sub">Conservative-first track</div>
+          </div>
+          <div class="metric-cell k-reveal" style="--delay:140ms">
+            <div class="metric-num" data-count-to="42" data-suffix=" min">42<span> min</span></div>
+            <div class="metric-label">Average initial consultation</div>
+            <div class="metric-sub">Zero rushed 5-min visits</div>
+          </div>
+          <div class="metric-cell k-reveal" style="--delay:210ms">
+            <div class="metric-num" data-count-to="4.9" data-decimals="1" data-suffix="★">4.9<span>★</span></div>
+            <div class="metric-label">Patient satisfaction score</div>
+            <div class="metric-sub">Demo showcase metric</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sculpted Blueprint Arc Divider (Metrics → Pain Map) -->
+    <div class="divider-arc" aria-hidden="true">
+      <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+        <path class="arc-line-muted" d="M0,62 Q720,4 1440,62" />
+        <path class="arc-line-draw seam-draw" pathLength="100" d="M120,54 Q720,-6 1320,54" />
+        <g class="arc-ticks">
+          <line x1="720" y1="18" x2="720" y2="38" />
+          <line x1="560" y1="22" x2="560" y2="34" />
+          <line x1="880" y1="22" x2="880" y2="34" />
+          <line x1="400" y1="32" x2="400" y2="41" />
+          <line x1="1040" y1="32" x2="1040" y2="41" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- ================= SIGNATURE #1: INTERACTIVE PAIN MAP ================= -->
+    <section class="section" id="pain-map">
+      <div class="wrap">
+        <div class="sec-head sec-head--row k-reveal">
+          <div class="sec-head">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>01 · Interactive Symptom Explorer</span>
+            <h2 class="sec-title">Tap where it <em class="serif-em">hurts.</em></h2>
+            <p class="sec-lead">Select an anatomical zone to preview commonly evaluated causes, non-surgical pathways, recovery windows, and the right specialist.</p>
+          </div>
+
+          <div class="seg-toggle" id="viewToggle" data-active="front" role="group" aria-label="Body orientation">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button type="button" class="seg-btn is-active" data-view="front" aria-pressed="true">Front View</button>
+            <button type="button" class="seg-btn" data-view="back" aria-pressed="false">Back View</button>
+          </div>
+        </div>
+
+        <div class="pain-layout">
+          <div class="anatomy-stage k-reveal">
+            <div class="anatomy-topbar">
+              <span id="anatomyViewLabel">ANTERIOR · FRONT</span>
+              <span>TAP A MARKER</span>
+            </div>
+            <div class="anatomy-canvas">
+              <div id="anatomySvgSlot"></div>
+              <div class="hotspot-layer" id="hotspotLayer"></div>
+            </div>
+            <div class="zone-quick-chips" id="zoneQuickChips" aria-label="Quick region buttons"></div>
+          </div>
+
+          <div class="triage-card k-reveal" style="--delay:100ms" id="triageCard" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Double-Wave Horizon Transition (Pain Map → Dark Lab) -->
+    <div class="seam seam--horizon-dark" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path class="seam-layer-ghost" d="M0,74 C360,12 720,124 1080,46 C1260,10 1380,28 1440,38 L1440,120 L0,120 Z" />
+        <path class="seam-fill-dark" d="M0,92 C320,16 740,118 1120,42 C1280,10 1390,32 1440,48 L1440,120 L0,120 Z" />
+        <path class="seam-stroke-glow seam-draw" pathLength="100" d="M0,92 C320,16 740,118 1120,42 C1280,10 1390,32 1440,48" />
+      </svg>
+    </div>
+
+    <!-- ================= SIGNATURE #2: DARK TECHNOLOGY LAB ================= -->
+    <section class="section section--dark" id="technology">
+      <div class="wrap">
+        <div class="sec-head k-reveal">
+          <span class="eyebrow eyebrow--dark"><span class="eyebrow-bar"></span>02 · Diagnostic Precision</span>
+          <h2 class="sec-title sec-title--light">Measured first. <em class="serif-em">Treated second.</em></h2>
+          <p class="sec-lead sec-lead--light">Every rehab plan starts with objective force, angle, or ultrasound data — never guesswork or copy-paste sheet exercises.</p>
+        </div>
+
+        <div class="tech-layout">
+          <div class="tech-tabs k-reveal" id="techTabs" role="tablist" aria-label="Diagnostic technologies"></div>
+
+          <div class="tech-stage k-reveal" style="--delay:100ms">
+            <div class="tech-media-wrap" id="techMediaWrap">
+              <img id="techImg" src="images/tech-gait-lab.jpg" alt="Kinetra 3D gait lab">
+              <div class="tech-reticle" aria-hidden="true"></div>
+              <span class="tech-badge" id="techBadge">Motion Capture · 240 fps</span>
+              <div class="tech-metric-overlay">
+                <small id="techMetricLabel">Asymmetry Delta</small>
+                <strong id="techMetricValue">1.8%</strong>
+              </div>
+            </div>
+            <div class="tech-body">
+              <p class="tech-desc" id="techDesc"></p>
+              <div class="tech-specs" id="techSpecs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inverted Sweeping Horizon (Dark Lab → Recovery) -->
+    <div class="seam seam--horizon-light" aria-hidden="true">
+      <svg viewBox="0 0 1440 112" preserveAspectRatio="none">
+        <path class="seam-layer-cobalt" d="M0,18 C420,98 980,8 1440,68 L1440,112 L0,112 Z" />
+        <path class="seam-fill-bg" d="M0,38 C420,114 980,16 1440,84 L1440,112 L0,112 Z" />
+        <path class="seam-stroke-cobalt seam-draw" pathLength="100" d="M0,38 C420,114 980,16 1440,84" />
+      </svg>
+    </div>
+
+    <!-- ================= SIGNATURE #3: RECOVERY OUTCOME COMPARATOR ================= -->
+    <section class="section" id="recovery">
+      <div class="wrap">
+        <div class="sec-head sec-head--row k-reveal">
+          <div class="sec-head">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>03 · Recovery Trajectory</span>
+            <h2 class="sec-title">Track every degree <em class="serif-em">back.</em></h2>
+            <p class="sec-lead">Drag the week slider to see how structured milestones typically shift joint range of motion and pain intensity over 8 weeks.</p>
+          </div>
+          <div class="track-pills" id="trackPills" role="group" aria-label="Select condition track"></div>
+        </div>
+
+        <div class="recovery-card k-reveal">
+          <div class="arc-meter-box">
+            <svg class="arc-svg" viewBox="0 0 220 128" aria-hidden="true">
+              <path class="arc-track" d="M 20 110 A 90 90 0 0 1 200 110" />
+              <path class="arc-fill" id="arcFill" d="M 20 110 A 90 90 0 0 1 200 110" />
+            </svg>
+            <div class="arc-readout">
+              <strong id="arcAngle">34°</strong>
+              <span id="arcLabel">Hip Hinge Flexion</span>
+            </div>
+
+            <div class="pain-bar-row">
+              <div class="pain-bar-head">
+                <span>Estimated Pain Score (VAS)</span>
+                <span class="mono" id="painScoreText">8 / 10</span>
+              </div>
+              <div class="pain-bar-track">
+                <div class="pain-bar-fill" id="painBarFill" style="width: 80%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-panel">
+            <div class="week-readout">
+              <span class="week-badge" id="weekBadge">Milestone · Week 2 of 8</span>
+              <span class="mono" style="font-size:11px; color:var(--muted);">DRAG OR TAP A PHASE</span>
+            </div>
+
+            <div>
+              <h3 class="phase-heading" id="phaseHeading">Phase 01 · Acute Calm</h3>
+              <p class="phase-desc" id="phaseDesc"></p>
+            </div>
+
+            <div class="range-wrap">
+              <label class="sr-only" for="recoverySlider">Select rehabilitation week</label>
+              <input type="range" class="kinetic-range" id="recoverySlider" min="0" max="8" step="1" value="2">
+              <div class="range-ticks">
+                <span>Wk 0</span>
+                <span>Wk 2</span>
+                <span>Wk 4</span>
+                <span>Wk 6</span>
+                <span>Wk 8</span>
+              </div>
+            </div>
+
+            <div class="phase-steps" id="phaseSteps"></div>
+            <p class="disclaimer-note" id="recoveryNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sculpted Sheet Arch (Recovery → Pathways) -->
+    <div class="seam seam--sheet-alt" aria-hidden="true">
+      <svg viewBox="0 0 1440 76" preserveAspectRatio="none">
+        <path class="seam-fill-alt" d="M0,64 Q720,0 1440,64 L1440,76 L0,76 Z" />
+        <path class="seam-stroke-soft seam-draw" pathLength="100" d="M0,64 Q720,0 1440,64" />
+      </svg>
+    </div>
+
+    <!-- ================= CARE PATHWAYS BENTO ================= -->
+    <section class="section section--alt" id="pathways">
+      <div class="wrap">
+        <div class="sec-head k-reveal">
+          <span class="eyebrow"><span class="eyebrow-bar"></span>04 · Specialized Programs</span>
+          <h2 class="sec-title">Focused care <em class="serif-em">pathways.</em></h2>
+          <p class="sec-lead">Tap any program to inspect the clinical protocol, diagnostic inclusions, typical visit count, and transparent consultation fee.</p>
+        </div>
+
+        <div class="bento-grid" id="pathwaysGrid"></div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Sweep (Pathways → Specialists) -->
+    <div class="seam seam--sweep-light" aria-hidden="true">
+      <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+        <path class="seam-fill-bg" d="M0,22 C520,92 1040,4 1440,56 L1440,84 L0,84 Z" />
+        <path class="seam-stroke-soft seam-draw" pathLength="100" d="M0,22 C520,92 1040,4 1440,56" />
+      </svg>
+    </div>
+
+    <!-- ================= SPECIALISTS ================= -->
+    <section class="section" id="specialists">
+      <div class="wrap">
+        <div class="sec-head k-reveal">
+          <span class="eyebrow"><span class="eyebrow-bar"></span>05 · Medical Faculty</span>
+          <h2 class="sec-title">Led by <em class="serif-em">specialists</em> who listen.</h2>
+          <p class="sec-lead">Surgeons, musculoskeletal physiotherapists, and ultrasound pain physicians reviewing complex cases under one roof.</p>
+        </div>
+
+        <div class="doc-grid" id="doctorsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Topographic Contour Transition (Specialists → Stories) -->
+    <div class="seam seam--topo-alt" aria-hidden="true">
+      <svg viewBox="0 0 1440 92" preserveAspectRatio="none">
+        <path class="topo-line" d="M0,36 C360,84 820,4 1440,52" />
+        <path class="topo-line" d="M0,52 C380,96 840,18 1440,66" />
+        <path class="seam-fill-alt" d="M0,68 C390,104 860,30 1440,76 L1440,92 L0,92 Z" />
+        <path class="seam-stroke-cobalt seam-draw" pathLength="100" d="M0,68 C390,104 860,30 1440,76" />
+      </svg>
+    </div>
+
+    <!-- ================= STORIES ================= -->
+    <section class="section section--alt" id="stories">
+      <div class="wrap">
+        <div class="sec-head k-reveal">
+          <span class="eyebrow"><span class="eyebrow-bar"></span>06 · Return to Motion</span>
+          <h2 class="sec-title">Real outcomes, <em class="serif-em">measured in weeks.</em></h2>
+        </div>
+
+        <div class="stories-grid" id="storiesGrid"></div>
+        <div class="insurers-row k-reveal" id="insurersRow"></div>
+      </div>
+    </section>
+
+    <!-- Concave Arch (Stories → FAQ) -->
+    <div class="seam seam--sheet-light" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path class="seam-fill-bg" d="M0,12 Q720,86 1440,12 L1440,72 L0,72 Z" />
+        <path class="seam-stroke-soft seam-draw" pathLength="100" d="M0,12 Q720,86 1440,12" />
+      </svg>
+    </div>
+
+    <!-- ================= FAQ & TRIAGE SAFETY ================= -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="faq-layout">
+          <div class="k-reveal">
+            <span class="eyebrow"><span class="eyebrow-bar"></span>07 · Patient Guide</span>
+            <h2 class="sec-title" style="margin-top:12px;">Clear answers <em class="serif-em">before</em> you visit.</h2>
+            <p class="sec-lead" style="margin-top:14px;">Everything you should know about imaging, consultation time, pricing, and insurance documentation.</p>
+
+            <div class="emergency-card">
+              <strong>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                Emergency Triage Notice
+              </strong>
+              <p>For acute high-impact fractures, sudden loss of bowel or bladder control, severe numbness, or chest pain, visit the nearest emergency department immediately.</p>
+            </div>
+          </div>
+
+          <div class="faq-list k-reveal" style="--delay:90ms" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sweeping Amphitheater Dome (FAQ → Dark Outro) -->
+  <div class="seam seam--dome-footer" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path class="seam-layer-ghost" d="M0,88 Q720,-18 1440,88 L1440,110 L0,110 Z" />
+      <path class="seam-fill-dark" d="M0,102 Q720,2 1440,102 L1440,110 L0,110 Z" />
+      <path class="seam-stroke-glow seam-draw" pathLength="100" d="M0,102 Q720,2 1440,102" />
+    </svg>
+  </div>
+
+  <!-- ================= FOOTER / FINAL CTA ================= -->
+  <footer class="cta-band">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="cta-top">
+        <div>
+          <span class="eyebrow eyebrow--dark"><span class="eyebrow-bar"></span>Start With Clarity</span>
+          <h2 class="cta-title" style="margin-top:16px;">Book a 45-min <em class="serif-em">root-cause</em> assessment.</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;">
+            <button type="button" class="btn btn--cobalt magnetic" data-open-booking>
+              <span>Reserve a Slot</span>
+              <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button type="button" class="dark-ghost-btn" data-open-pass>View My Demo Pass</button>
+          </div>
+        </div>
+
+        <div class="clinic-info-card">
+          <div class="clinic-info-row">
+            <small>Location</small>
+            <span>Level 2, Atelier House, Lane 7, Koregaon Park, Pune 411001</span>
+          </div>
+          <div class="clinic-info-row">
+            <small>Hours</small>
+            <span>Mon – Sat · 8:00 AM – 8:00 PM (Sun Closed)</span>
+          </div>
+          <div class="clinic-info-row">
+            <small>Front Desk (Demo)</small>
+            <a href="tel:+912041208840">+91 20 4120 8840</a>
+          </div>
+          <div class="clinic-info-actions">
+            <button type="button" class="dark-ghost-btn" id="copyAddressBtn">Copy Address</button>
+            <a class="dark-ghost-btn" href="https://maps.google.com/?q=Koregaon+Park+Pune" target="_blank" rel="noopener noreferrer">Open Maps →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Kinetra Spine, Sports &amp; Ortho Lab · Concept Demo Site</span>
+        <span>Illustrative clinic data · Built with zero tracking scripts</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Action Bar -->
+  <div class="mobile-dock" aria-label="Quick actions">
+    <a class="dock-btn" href="tel:+912041208840">Call</a>
+    <a class="dock-btn" href="#pain-map">Pain Map</a>
+    <button type="button" class="dock-btn dock-btn--primary" data-open-booking>Book Visit</button>
+  </div>
+
+  <!-- Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+  <!-- Booking Drawer -->
+  <aside class="drawer" id="bookingDrawer" role="dialog" aria-modal="true" aria-labelledby="bookingDrawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">45-Min Evaluation</span>
+        <h2 id="bookingDrawerTitle">Book Assessment</h2>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close booking drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div id="bookingFormWrap">
+        <form id="bookingForm" novalidate style="display:flex; flex-direction:column; gap:16px;">
+          <div class="field">
+            <label for="bookConcern">Primary Area / Program</label>
+            <input type="text" id="bookConcern" placeholder="e.g., Lumbar lower back, Knee pain, Running gait" maxlength="80">
+          </div>
+
+          <div class="field">
+            <label for="bookDoctor">Preferred Specialist</label>
+            <select id="bookDoctor"></select>
+          </div>
+
+          <div class="field">
+            <label>Choose Day</label>
+            <div class="date-strip" id="dateStrip"></div>
+          </div>
+
+          <div class="field">
+            <label>Choose Time Slot</label>
+            <div class="slot-group-label">Morning</div>
+            <div class="slot-grid" id="morningSlots"></div>
+            <div class="slot-group-label" style="margin-top:10px;">Evening</div>
+            <div class="slot-grid" id="eveningSlots"></div>
+            <span class="field-error" id="slotError"></span>
+          </div>
+
+          <div class="field">
+            <label for="patientName">Patient Full Name</label>
+            <input type="text" id="patientName" placeholder="Your full name" autocomplete="name" required>
+            <span class="field-error" id="nameError"></span>
+          </div>
+
+          <div class="field">
+            <label for="patientPhone">Mobile Number (India)</label>
+            <input type="tel" id="patientPhone" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" required>
+            <span class="field-error" id="phoneError"></span>
+          </div>
+
+          <div class="field">
+            <label for="patientNote">Brief Symptom Note (Optional)</label>
+            <textarea id="patientNote" rows="2" placeholder="Duration, sports injury, existing MRI..." maxlength="240"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--cobalt btn--block">Confirm Demo Booking</button>
+          <p class="disclaimer-note">Interactive demo only: saves locally in browser storage. Pay nothing online.</p>
+        </form>
+      </div>
+      <div id="bookingSuccessWrap" hidden></div>
+    </div>
+  </aside>
+
+  <!-- Pathway Detail Drawer -->
+  <aside class="drawer" id="pathwayDrawer" role="dialog" aria-modal="true" aria-labelledby="pathwayDrawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">Care Protocol</span>
+        <h2 id="pathwayDrawerTitle">Program Details</h2>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close program drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="pathwayDrawerBody"></div>
+  </aside>
+
+  <!-- Saved Demo Pass Drawer -->
+  <aside class="drawer" id="passDrawer" role="dialog" aria-modal="true" aria-labelledby="passDrawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">Saved Locally</span>
+        <h2 id="passDrawerTitle">My Demo Pass</h2>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close pass drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="passDrawerBody"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/pain-map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

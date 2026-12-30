@@ -1,0 +1,17 @@
+# Local full-stack client app (kept out of public portfolio repo)
+palassh-flowers/
+
+# Local backups of removed nested .git folders
+.git-backups/
+
+# Secrets & environment files
+.env
+.env.*
+
+# Dependencies, build artifacts & OS files
+node_modules/
+.next/
+.vercel/
+*.zip
+.DS_Store
+Thumbs.db

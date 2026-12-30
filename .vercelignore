@@ -1,0 +1,7 @@
+# Protect nested full-stack app build caches and environment files
+# when deploying the static portfolio hub from the root directory.
+palassh-flowers/.env
+palassh-flowers/.env.*
+palassh-flowers/node_modules
+palassh-flowers/.next
+palassh-flowers/src.zip

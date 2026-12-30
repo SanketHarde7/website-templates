@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enrich Decoration and Event Management | Event Decor in Pimpri Chinchwad</title>
+  <meta name="description" content="Fresh floral entrances, milestone birthday backdrops, poolside kids parties, and terrace lounge decor across Pimpri Chinchwad. Message Enrich Decoration and Event Management on WhatsApp for a clear quote.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#F7F5F0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Enrich Decoration and Event Management | Pimpri Chinchwad">
+  <meta property="og:description" content="Floral hall entrances, milestone birthdays, poolside kids themes, and terrace gatherings across Pimpri Chinchwad.">
+  <meta property="og:image" content="images/floral-entrance.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141413'/%3E%3Cpath d='M20 20h24v6H27v7h14v6H27v7h17v6H20V20z' fill='%23F7F5F0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which areas in Pimpri Chinchwad do you cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We handle home, terrace, lawn, and banquet hall setups across Pimpri, Chinchwad, Wakad, Pimple Saudagar, Hinjewadi, Nigdi, Akurdi, Ravet, and nearby Pune localities."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many days in advance should we book?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For milestone birthdays, floral entrance gates, and custom theme backdrops, booking five to seven days ahead helps us arrange fresh flowers and custom prints. Shorter notice dates are confirmed on WhatsApp based on slot availability."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can we customize colours, themes, and name cutouts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every backdrop, balloon palette, floral combination, and name cutout is matched to your venue lighting and occasion before setup begins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you arrange setups for apartments and home terraces?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Many of our setups take place in living rooms, society clubhouses, poolside decks, and private terraces, scaled cleanly to fit the space."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do pricing and booking confirmation work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Send your event date, locality, and a reference photo on WhatsApp. We share a clear quote upfront before any booking is locked."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you handle teardown and cleanup after the event?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Our crew returns at the agreed time after your function to dismantle stands, arches, lighting, and floral frames neatly."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      /* Palette: flat light surfaces */
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE6;
+      --border: #E2DDD3;
+      --ink: #141413;
+      --muted: #5C5953;
+      --accent: #14532D;
+      --accent-hover: #166534;
+      --error: #B91C1C;
+
+      /* Spacing scale (B2) */
+      --sp-0: 0px;
+      --sp-25: 2px;
+      --sp-50: 4px;
+      --sp-75: 8px;
+      --sp-100: 12px;
+      --sp-200: 16px;
+      --sp-300: 24px;
+      --sp-400: 32px;
+      --sp-500: 40px;
+      --sp-600: 48px;
+      --sp-700: 64px;
+      --sp-800: 80px;
+      --sp-900: 96px;
+
+      /* Radii (Tailwind scale) */
+      --r-sm: 4px;
+      --r-md: 6px;
+      --r-lg: 8px;
+      --r-xl: 12px;
+      --r-2xl: 16px;
+      --r-3xl: 24px;
+      --r-full: 9999px;
+
+      /* Motion (B7) */
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 300ms;
+      --dur-base: 500ms;
+      --dur-reveal: 700ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+      border-radius: var(--r-lg);
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: fixed;
+      top: var(--sp-200);
+      left: var(--sp-200);
+      z-index: 200;
+      background-color: var(--ink);
+      color: var(--surface);
+      padding: var(--sp-75) var(--sp-100);
+      border-radius: var(--r-lg);
+      transform: translateY(-200%);
+      transition: transform var(--dur-base) var(--ease);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    /* Named typography styles (B1) */
+    .heading-1 { font-size: 3.75rem; line-height: 1; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+    .heading-2 { font-size: 3rem; line-height: 1; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+    .heading-3 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+    .heading-4 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+    .heading-5 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+    .heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+
+    .title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; text-wrap: balance; }
+    .title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; text-wrap: balance; }
+    .title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+    .title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+
+    .body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; text-wrap: pretty; }
+    .body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; text-wrap: pretty; }
+    .body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; text-wrap: pretty; }
+    .body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; text-wrap: pretty; }
+    .body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; text-wrap: pretty; }
+    .body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; text-wrap: pretty; }
+
+    .button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+    .button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+
+    .caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+    .caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+    .caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+    .caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+
+    /* Layout container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: var(--sp-200);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: var(--sp-400);
+      }
+    }
+
+    /* Buttons (B2: 8px vertical, 12px horizontal) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-75);
+      padding: var(--sp-75) var(--sp-100);
+      border-radius: var(--r-full);
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--surface);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-dark {
+      background-color: var(--ink);
+      color: var(--surface);
+    }
+
+    .btn-dark:hover {
+      background-color: #2B2B29;
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface-alt);
+      border-color: var(--ink);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+
+    /* Floating Navigation (B7) */
+    .nav-shell {
+      position: fixed;
+      top: var(--sp-200);
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding-inline: var(--sp-200);
+      pointer-events: none;
+    }
+
+    .nav-bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-200);
+      width: 100%;
+      max-width: 960px;
+      padding: var(--sp-75) var(--sp-75) var(--sp-75) var(--sp-200);
+      background-color: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--r-full);
+    }
+
+    @media (min-width: 860px) {
+      .nav-bar {
+        width: auto;
+        gap: var(--sp-400);
+        padding: var(--sp-75) var(--sp-75) var(--sp-75) var(--sp-300);
+      }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-75);
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--r-full);
+      background-color: var(--ink);
+      color: var(--surface);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      align-items: center;
+      gap: var(--sp-300);
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color var(--dur-fast) var(--ease);
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="location"] {
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-75);
+    }
+
+    .menu-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .menu-toggle:hover {
+      background-color: var(--surface-alt);
+    }
+
+    .menu-toggle:active {
+      transform: scale(0.98);
+    }
+
+    .menu-lines {
+      position: relative;
+      width: 16px;
+      height: 12px;
+      display: block;
+    }
+
+    .menu-lines span {
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 2px;
+      border-radius: var(--r-full);
+      background-color: var(--ink);
+      transition: transform var(--dur-base) var(--ease);
+    }
+
+    .menu-lines span:first-child {
+      top: 2px;
+    }
+
+    .menu-lines span:last-child {
+      bottom: 2px;
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-lines span:first-child {
+      transform: translateY(3px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-lines span:last-child {
+      transform: translateY(-3px) rotate(-45deg);
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Full height Mobile Drawer (B7) */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: rgba(247, 245, 240, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: var(--sp-900) var(--sp-300) var(--sp-400);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-base) var(--ease);
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-300);
+      margin-top: var(--sp-400);
+    }
+
+    .drawer-item {
+      opacity: 0;
+      transform: translateY(var(--sp-300));
+      transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+    }
+
+    .mobile-drawer.is-open .drawer-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .drawer-item:nth-child(1) { transition-delay: 60ms; }
+    .drawer-item:nth-child(2) { transition-delay: 120ms; }
+    .drawer-item:nth-child(3) { transition-delay: 180ms; }
+    .drawer-item:nth-child(4) { transition-delay: 240ms; }
+    .drawer-item:nth-child(5) { transition-delay: 300ms; }
+
+    .drawer-footer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-200);
+      opacity: 0;
+      transform: translateY(var(--sp-300));
+      transition: opacity var(--dur-base) var(--ease) 360ms, transform var(--dur-base) var(--ease) 360ms;
+    }
+
+    .mobile-drawer.is-open .drawer-footer {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sections */
+    .section {
+      padding-block: var(--sp-700);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-block: var(--sp-900);
+      }
+    }
+
+    /* Hero (B5) */
+    .hero {
+      padding-top: var(--sp-900);
+      padding-bottom: var(--sp-700);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding-top: calc(var(--sp-900) + var(--sp-400));
+        padding-bottom: var(--sp-800);
+      }
+    }
+
+    .hero-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-400);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-200);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-75);
+      padding: var(--sp-50) var(--sp-100);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-full);
+      color: var(--muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--r-full);
+      background-color: var(--accent);
+      flex: none;
+    }
+
+    /* Light theme heading gradient (B5) */
+    .hero-heading {
+      max-width: 680px;
+      background-image: linear-gradient(90deg, #000000 0%, #666666 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @media (min-width: 640px) {
+      .hero-heading {
+        font-size: 3rem;
+        line-height: 1;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero-heading {
+        font-size: 3.75rem;
+        line-height: 1;
+      }
+    }
+
+    .hero-sub {
+      max-width: 680px;
+      color: var(--muted);
+    }
+
+    .hero-action {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-100);
+      margin-top: var(--sp-75);
+    }
+
+    .hero-proof {
+      color: var(--muted);
+    }
+
+    /* Hero media frame: outer 24px, padding 8px -> inner 16px (B3) */
+    .hero-frame {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-3xl);
+      padding: var(--sp-75);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-100);
+    }
+
+    .hero-media {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--r-2xl);
+      background-color: var(--surface-alt);
+      aspect-ratio: 4 / 3;
+    }
+
+    @media (min-width: 768px) {
+      .hero-media {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .hero-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-75);
+      padding: var(--sp-50) var(--sp-100) var(--sp-75);
+      color: var(--muted);
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-100);
+      max-width: 680px;
+      margin-bottom: var(--sp-400);
+    }
+
+    .sec-head p {
+      color: var(--muted);
+    }
+
+    /* Filter tabs */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-75);
+      margin-bottom: var(--sp-300);
+    }
+
+    .filter-tab {
+      padding: var(--sp-75) var(--sp-100);
+      border-radius: var(--r-full);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .filter-tab:active {
+      transform: scale(0.98);
+    }
+
+    .filter-tab[aria-pressed="true"] {
+      background-color: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-200);
+    }
+
+    @media (min-width: 720px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--sp-300);
+      }
+    }
+
+    /* Card nested radius: outer 24px, padding 8px -> inner image 16px (B3) */
+    .work-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-3xl);
+      padding: var(--sp-75);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-200);
+      transition: transform var(--dur-base) var(--ease), border-color var(--dur-fast) var(--ease);
+    }
+
+    .work-card:hover {
+      border-color: #C7C1B5;
+      transform: translateY(-4px);
+    }
+
+    .work-card.is-hidden {
+      display: none;
+    }
+
+    .work-trigger {
+      display: block;
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background-color: var(--surface-alt);
+      border-radius: var(--r-2xl);
+      overflow: hidden;
+      cursor: zoom-in;
+      aspect-ratio: 4 / 3;
+    }
+
+    .work-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease);
+    }
+
+    .work-card:hover .work-trigger img {
+      transform: scale(1.03);
+    }
+
+    .pos-birthday { object-position: center 35%; }
+    .pos-floral { object-position: center 45%; }
+    .pos-pool { object-position: center 45%; }
+    .pos-terrace { object-position: center 50%; }
+
+    .work-body {
+      padding: var(--sp-50) var(--sp-100) var(--sp-100);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-75);
+    }
+
+    .work-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-100);
+    }
+
+    .work-tag {
+      display: inline-flex;
+      padding: var(--sp-50) var(--sp-75);
+      background-color: var(--surface-alt);
+      border-radius: var(--r-lg);
+      color: var(--ink);
+    }
+
+    .work-body p {
+      color: var(--muted);
+    }
+
+    .empty-state {
+      display: none;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-3xl);
+      padding: var(--sp-500) var(--sp-300);
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-200);
+    }
+
+    .empty-state.is-visible {
+      display: flex;
+    }
+
+    /* Mandatory Tagline Reveal Section (B11) */
+    .tagline-section {
+      background-color: var(--surface);
+      padding-block: var(--sp-800);
+    }
+
+    @media (min-width: 768px) {
+      .tagline-section {
+        padding-block: var(--sp-900);
+      }
+    }
+
+    .tagline-inner {
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-200);
+    }
+
+    .tagline-label {
+      color: var(--muted);
+    }
+
+    .tagline-text {
+      color: var(--ink);
+    }
+
+    @media (min-width: 640px) {
+      .tagline-text {
+        font-size: 2.25rem;
+        line-height: 2.5rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .tagline-text {
+        font-size: 3rem;
+        line-height: 1;
+      }
+    }
+
+    .reveal-word {
+      display: inline-block;
+      opacity: 0.26;
+      transition: opacity var(--dur-base) var(--ease);
+    }
+
+    .reveal-word.is-lit {
+      opacity: 1;
+    }
+
+    /* Benefits & Services Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-200);
+    }
+
+    @media (min-width: 720px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--sp-300);
+      }
+    }
+
+    /* Outer 24px, padding 24px -> inner icon box 8px (B3) */
+    .benefit-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-3xl);
+      padding: var(--sp-300);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-200);
+      transition: border-color var(--dur-fast) var(--ease), transform var(--dur-base) var(--ease);
+    }
+
+    .benefit-card:hover {
+      border-color: #C7C1B5;
+      transform: translateY(-4px);
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-lg);
+      background-color: var(--surface-alt);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .icon-box svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .benefit-card p {
+      color: var(--muted);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-200);
+    }
+
+    @media (min-width: 860px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--sp-300);
+      }
+    }
+
+    .step-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-3xl);
+      padding: var(--sp-300);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-100);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--r-full);
+      background-color: var(--ink);
+      color: var(--surface);
+      display: grid;
+      place-items: center;
+      margin-bottom: var(--sp-75);
+    }
+
+    .step-card p {
+      color: var(--muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-100);
+      max-width: 760px;
+    }
+
+    .faq-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-2xl);
+      padding: var(--sp-200);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-200);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      transition: transform var(--dur-base) var(--ease);
+    }
+
+    .faq-q[aria-expanded="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      display: none;
+      padding-top: var(--sp-100);
+      color: var(--muted);
+    }
+
+    .faq-item.is-open .faq-a {
+      display: block;
+    }
+
+    /* Contact & Final CTA */
+    .contact-shell {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-3xl);
+      padding: var(--sp-300);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-400);
+    }
+
+    @media (min-width: 860px) {
+      .contact-shell {
+        padding: var(--sp-600);
+        grid-template-columns: 1fr 1fr;
+        gap: var(--sp-600);
+        align-items: start;
+      }
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-300);
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-200);
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-100);
+    }
+
+    .info-row svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      margin-top: var(--sp-25);
+      color: var(--ink);
+    }
+
+    .info-row a:hover {
+      text-decoration: underline;
+    }
+
+    /* Nested form box: outer 24px, padding 24px or inner 16px */
+    .inquiry-form {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-2xl);
+      padding: var(--sp-300);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-200);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-50);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-200);
+    }
+
+    @media (min-width: 560px) {
+      .field-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .input {
+      width: 100%;
+      padding: var(--sp-100);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      transition: border-color var(--dur-fast) var(--ease);
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+
+    .input[aria-invalid="true"] {
+      border-color: var(--error);
+    }
+
+    textarea.input {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .field-error {
+      color: var(--error);
+      min-height: 16px;
+    }
+
+    .form-status {
+      color: var(--accent);
+      min-height: 20px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: var(--sp-500);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-200);
+      align-items: flex-start;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-300);
+    }
+
+    .footer-link-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      color: var(--muted);
+      transition: color var(--dur-fast) var(--ease);
+    }
+
+    .footer-link-btn:hover {
+      color: var(--ink);
+    }
+
+    /* Lightbox & Legal Dialogs */
+    dialog {
+      margin: auto;
+      border: 0;
+      background: transparent;
+      max-width: min(94vw, 820px);
+      max-height: 92vh;
+      overflow: visible;
+      padding: 0;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(20, 20, 19, 0.84);
+      backdrop-filter: blur(8px);
+    }
+
+    .dialog-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-3xl);
+      padding: var(--sp-75);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-100);
+    }
+
+    .dialog-img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: var(--r-2xl);
+      background-color: var(--surface-alt);
+    }
+
+    .dialog-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-200);
+      padding: var(--sp-75) var(--sp-100);
+    }
+
+    .legal-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-3xl);
+      padding: var(--sp-300);
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-200);
+    }
+
+    .legal-card p {
+      color: var(--muted);
+    }
+
+    /* Scroll reveal (B7: 32px rise, opacity 0->1, once) */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(var(--sp-400));
+      transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease);
+    }
+
+    .js .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Image loading fade */
+    .js img[data-fade] {
+      opacity: 0;
+      transition: opacity var(--dur-base) var(--ease);
+    }
+
+    .js img[data-fade].is-loaded {
+      opacity: 1;
+    }
+
+    /* Reduced motion (B7, B11) */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+      .js .reveal {
+        transform: none;
+        opacity: 1;
+      }
+      .reveal-word {
+        opacity: 1;
+      }
+      .drawer-item, .drawer-footer {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link button-sm" href="#main">Skip to main content</a>
+
+  <!-- Phosphor SVG icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ic-wa" viewBox="0 0 256 256">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" d="M45.4 177A95.9 95.9 0 1 1 79 210.6L42.8 220a8 8 0 0 1-9.8-9.8L45.4 177Z"/>
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" d="M152.1 184A79.9 79.9 0 0 1 72 103.9 28 28 0 0 1 100 76h6.4a8 8 0 0 1 7.4 4.9l10.6 24.8a8 8 0 0 1-1.2 8.2l-9.6 11.4a48.2 48.2 0 0 0 22.1 22.1l11.4-9.6a8 8 0 0 1 8.2-1.2l24.8 10.6a8 8 0 0 1 4.9 7.4V160a28 28 0 0 1-28 24Z"/>
+      </symbol>
+      <symbol id="ic-flower" viewBox="0 0 256 256">
+        <circle cx="128" cy="128" r="24" fill="none" stroke="currentColor" stroke-width="18"/>
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" d="M128 104c-24-40-16-72 0-72s24 32 0 72Zm0 48c-24 40-16 72 0 72s24-32 0-72Zm-24-24c-40-24-72-16-72 0s32 24 72 0Zm48 0c40-24 72-16 72 0s-32 24-72 0Z"/>
+      </symbol>
+      <symbol id="ic-sparkle" viewBox="0 0 256 256">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" d="M128 32l20 68 68 20-68 20-20 68-20-68-68-20 68-20 20-68Z"/>
+      </symbol>
+      <symbol id="ic-balloon" viewBox="0 0 256 256">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" d="M128 32c-44.2 0-76 31.3-76 74 0 46 42 78 76 78s76-32 76-78c0-42.7-31.8-74-76-74Zm0 152-12 24h24l-12-24Zm0 24c0 12-8 16-8 24"/>
+      </symbol>
+      <symbol id="ic-lamp" viewBox="0 0 256 256">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" d="M128 32v24M72 96a56 56 0 0 1 112 0v48a56 56 0 0 1-112 0V96Zm28 104h56M128 200v24"/>
+      </symbol>
+      <symbol id="ic-phone" viewBox="0 0 256 256">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" d="M92.5 124.8a84.4 84.4 0 0 0 39 38.9l12.6-12.6a8 8 0 0 1 8.5-1.9l47 18.8a8 8 0 0 1 5 7.4V208a16 16 0 0 1-17.6 15.9A152.1 152.1 0 0 1 32.1 69.6 16 16 0 0 1 48 52h32.6a8 8 0 0 1 7.4 5l18.8 47a8 8 0 0 1-1.9 8.5l-12.4 12.3Z"/>
+      </symbol>
+      <symbol id="ic-pin" viewBox="0 0 256 256">
+        <circle cx="128" cy="104" r="28" fill="none" stroke="currentColor" stroke-width="18"/>
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" d="M208 104c0 72-80 128-80 128s-80-56-80-128a80 80 0 0 1 160 0Z"/>
+      </symbol>
+      <symbol id="ic-plus" viewBox="0 0 256 256">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20" d="M40 128h176M128 40v176"/>
+      </symbol>
+      <symbol id="ic-close" viewBox="0 0 256 256">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20" d="M200 56 56 200M200 200 56 56"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Floating Navigation -->
+  <header class="nav-shell">
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Enrich Decoration and Event Management home">
+        <span class="brand-mark caption-3" aria-hidden="true">E</span>
+        <span class="title-4">Enrich Decor</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="title-4" href="#work" data-nav="work">Our work</a></li>
+        <li><a class="title-4" href="#services" data-nav="services">Services</a></li>
+        <li><a class="title-4" href="#process" data-nav="process">Process</a></li>
+        <li><a class="title-4" href="#faq" data-nav="faq">Questions</a></li>
+        <li><a class="title-4" href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary button-sm wa-link" href="#contact" data-msg="Hello Enrich Decoration and Event Management, I would like to plan decor for an upcoming event in Pimpri Chinchwad.">
+          <svg aria-hidden="true"><use href="#ic-wa"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+          <span class="menu-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Full height Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul class="drawer-list">
+      <li class="drawer-item"><a class="heading-4 drawer-link" href="#work">Our work</a></li>
+      <li class="drawer-item"><a class="heading-4 drawer-link" href="#services">Services</a></li>
+      <li class="drawer-item"><a class="heading-4 drawer-link" href="#process">How it works</a></li>
+      <li class="drawer-item"><a class="heading-4 drawer-link" href="#faq">Common questions</a></li>
+      <li class="drawer-item"><a class="heading-4 drawer-link" href="#contact">Book on WhatsApp</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p class="body-5">Enrich Decoration and Event Management<br>Pimpri Chinchwad, Maharashtra</p>
+      <a class="btn btn-primary button-md wa-link" href="#contact" data-msg="Hello Enrich Decoration and Event Management, I want to enquire about event decor.">
+        <svg aria-hidden="true"><use href="#ic-wa"/></svg>
+        <span>Message on WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-stack">
+          <div class="hero-copy">
+            <span class="pill-badge caption-3">
+              <span class="status-dot" aria-hidden="true"></span>
+              Pimpri Chinchwad, Maharashtra
+            </span>
+
+            <h1 class="heading-3 hero-heading">
+              Thoughtful event decor<br>for homes and venues<br>across Pimpri Chinchwad
+            </h1>
+
+            <p class="body-3 hero-sub">
+              From fresh floral hall entrances and milestone birthdays to poolside kids parties and terrace gatherings, Enrich Decoration and Event Management designs, delivers, and clears every setup on schedule.
+            </p>
+
+            <div class="hero-action">
+              <a class="btn btn-primary button-md wa-link" href="#contact" data-msg="Hello Enrich Decoration and Event Management, I would like to discuss event decor in Pimpri Chinchwad.">
+                <svg aria-hidden="true"><use href="#ic-wa"/></svg>
+                <span>Plan your event on WhatsApp</span>
+              </a>
+              <p class="caption-2 hero-proof">
+                Direct WhatsApp consultation with our Pimpri Chinchwad crew. Clear quote shared before any booking.
+              </p>
+            </div>
+          </div>
+
+          <figure class="hero-frame reveal">
+            <div class="hero-media">
+              <img src="images/floral-entrance.jpg" alt="Fresh floral banquet entrance gate with purple orchids, yellow blooms, gold stands, and a custom welcome easel" fetchpriority="high" data-fade>
+            </div>
+            <figcaption class="hero-caption">
+              <span class="title-4" style="color: var(--ink)">Fresh floral entrance gate</span>
+              <span class="caption-2">Banquet halls, home functions, and family celebrations</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL WORK GALLERY -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="caption-3" style="color: var(--muted)">Recent setups</span>
+          <h2 class="heading-4">Real celebrations styled by our team</h2>
+          <p class="body-3">Browse by event style or tap any setup to view the full photo.</p>
+        </div>
+
+        <div class="filter-row reveal" role="group" aria-label="Filter setups by event type">
+          <button class="filter-tab button-sm" type="button" data-filter="all" aria-pressed="true">All setups</button>
+          <button class="filter-tab button-sm" type="button" data-filter="floral" aria-pressed="false">Floral entrance</button>
+          <button class="filter-tab button-sm" type="button" data-filter="birthday" aria-pressed="false">Birthdays</button>
+          <button class="filter-tab button-sm" type="button" data-filter="terrace" aria-pressed="false">Terrace lounge</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <article class="work-card reveal" data-cat="floral">
+            <button class="work-trigger" type="button" data-src="images/floral-entrance.jpg" data-title="Fresh floral entrance gate" data-desc="Full floral doorway built with purple orchids, yellow accents, baby breath, tropical greens, gold metal stands, and a welcome easel.">
+              <img class="pos-floral" src="images/floral-entrance.jpg" alt="Banquet entrance framed with purple and yellow fresh flowers and gold stands" loading="lazy" data-fade>
+            </button>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-tag caption-3">Floral entrance</span>
+                <span class="caption-4" style="color: var(--muted)">Banquet hall</span>
+              </div>
+              <h3 class="title-2">Fresh floral entrance gate</h3>
+              <p class="body-6">Dense purple orchid and yellow floral arch paired with gold stands and a custom welcome easel to greet guests at the hall doorway.</p>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="birthday">
+            <button class="work-trigger" type="button" data-src="images/milestone-birthday.jpg" data-title="Sixtieth milestone birthday backdrop" data-desc="Circular starry backdrop styled with rose gold, silver chrome, and black balloon garlands, foil numbers, balloon plinth, and warm lanterns.">
+              <img class="pos-birthday" src="images/milestone-birthday.jpg" alt="Sixtieth birthday backdrop with rose gold, silver, and black chrome balloons and foil numbers" loading="lazy" data-fade>
+            </button>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-tag caption-3">Milestone birthday</span>
+                <span class="caption-4" style="color: var(--muted)">Home or lawn</span>
+              </div>
+              <h3 class="title-2">Sixtieth milestone birthday backdrop</h3>
+              <p class="body-6">Circular starry backdrop framed with chrome silver, rose gold, and black balloons, tall foil numbers, and warm brass lanterns.</p>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="birthday">
+            <button class="work-trigger" type="button" data-src="images/poolside-kids-party.jpg" data-title="Poolside Mickey theme birthday" data-desc="Blue and white chevron arches with Mickey and Pluto cutouts, teal and gold organic balloon garlands, matching treat plinths, and floating pool balloons.">
+              <img class="pos-pool" src="images/poolside-kids-party.jpg" alt="Poolside Mickey Mouse kids birthday setup with blue balloon arches and floating balloons in the pool" loading="lazy" data-fade>
+            </button>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-tag caption-3">Kids party</span>
+                <span class="caption-4" style="color: var(--muted)">Poolside outdoor</span>
+              </div>
+              <h3 class="title-2">Poolside Mickey theme birthday</h3>
+              <p class="body-6">Blue chevron backdrop panels with character cutouts, chrome teal and gold garlands, cake plinths, and floating balloons across the pool.</p>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="terrace">
+            <button class="work-trigger" type="button" data-src="images/terrace-card-party.jpg" data-title="Terrace festive lounge and card night" data-desc="Evening rooftop setup featuring overhead fairy lights, patterned paper lanterns, playing card cutouts, warm lanterns, candles, and cushioned floor seating.">
+              <img class="pos-terrace" src="images/terrace-card-party.jpg" alt="Nighttime terrace party with fairy lights, paper lanterns, playing card decor, candles, and floor cushions" loading="lazy" data-fade>
+            </button>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-tag caption-3">Terrace lounge</span>
+                <span class="caption-4" style="color: var(--muted)">Private rooftop</span>
+              </div>
+              <h3 class="title-2">Terrace festive lounge and card night</h3>
+              <p class="body-6">Warm fairy lights, hanging lanterns, playing card accents, glowing candles, and low cushioned floor seating styled for evening gatherings.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state" id="emptyState" aria-live="polite">
+          <p class="title-2">No setups match this view yet</p>
+          <p class="body-6" style="color: var(--muted)">Reset the filter to view all four setups or ask us on WhatsApp for custom ideas.</p>
+          <button class="btn btn-outline button-sm" type="button" id="resetFilter">Show all setups</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANDATORY TAGLINE REVEAL SECTION (B11) -->
+    <section class="tagline-section" aria-label="Our approach">
+      <div class="container">
+        <div class="tagline-inner">
+          <span class="caption-3 tagline-label">Why hosts choose Enrich</span>
+          <p class="heading-5 tagline-text" id="taglineReveal">
+            Guests remember how the space felt the moment they walked in. We handle every flower, balloon, and warm light so you can stay present with your family.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES / BENEFITS -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="caption-3" style="color: var(--muted)">What we style</span>
+          <h2 class="heading-4">Complete setups matched to your venue</h2>
+          <p class="body-3">Each celebration is scaled cleanly to fit your living room, society terrace, poolside deck, or banquet hall.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="benefit-card reveal">
+            <div class="icon-box" aria-hidden="true"><svg><use href="#ic-flower"/></svg></div>
+            <h3 class="title-2">Floral entrances and venue framing</h3>
+            <p class="body-6"><strong>First impressions that welcome guests</strong> with fresh orchid arches, foliage frames, gold floral pedestals, and matching easel boards.</p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="icon-box" aria-hidden="true"><svg><use href="#ic-sparkle"/></svg></div>
+            <h3 class="title-2">Milestone and adult birthdays</h3>
+            <p class="body-6"><strong>Clean photo ready backdrops</strong> built with custom printed boards, chrome balloon styling, foil age numbers, and warm ambient accents.</p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="icon-box" aria-hidden="true"><svg><use href="#ic-balloon"/></svg></div>
+            <h3 class="title-2">Kids themes and outdoor parties</h3>
+            <p class="body-6"><strong>Playful custom props</strong> including character cutouts, themed cake cylinders, weather ready outdoor arches, and floating pool accents.</p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="icon-box" aria-hidden="true"><svg><use href="#ic-lamp"/></svg></div>
+            <h3 class="title-2">Terrace lounges and festive nights</h3>
+            <p class="body-6"><strong>Warm evening atmospheres</strong> using draped fairy lights, hanging paper lanterns, candle clusters, rugs, and cushioned low seating.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="caption-3" style="color: var(--muted)">How booking works</span>
+          <h2 class="heading-4">Three clear steps from idea to setup</h2>
+          <p class="body-3">No lengthy visits or confusing packages. Plan directly on WhatsApp with full clarity.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <span class="step-num caption-3">1</span>
+            <h3 class="title-2">Share date and venue</h3>
+            <p class="body-6">Message us your occasion, date, Pimpri Chinchwad locality, and any reference photo you like.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <span class="step-num caption-3">2</span>
+            <h3 class="title-2">Approve look and quote</h3>
+            <p class="body-6">We suggest colour palettes, props, and exact dimensions along with a clear upfront quote.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <span class="step-num caption-3">3</span>
+            <h3 class="title-2">Setup and neat teardown</h3>
+            <p class="body-6">Our team finishes installation before guests arrive and returns afterward to clear everything cleanly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section" id="reviews" style="padding-top: 0">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="caption-3" style="color: var(--muted)">Client feedback</span>
+          <h2 class="heading-4">Hosts across Pimpri Chinchwad trust our crew</h2>
+        </div>
+        <div class="steps-grid reveal">
+          <article class="step-card">
+            <span class="caption-3" style="color: var(--accent)">★★★★★ · Floral Entrance</span>
+            <p class="body-6">“Fresh floral framing at our hall entrance stayed crisp all afternoon and matched our family colour palette effortlessly.”</p>
+            <strong class="title-3" style="margin-top:6px">Manisha &amp; Vivek Deshpande</strong>
+          </article>
+          <article class="step-card">
+            <span class="caption-3" style="color: var(--accent)">★★★★★ · Milestone Birthday</span>
+            <p class="body-6">“Upfront WhatsApp quote, punctual installation two hours ahead of guests, and spotless dismantling after the party.”</p>
+            <strong class="title-3" style="margin-top:6px">Saurabh Kulkarni</strong>
+          </article>
+          <article class="step-card">
+            <span class="caption-3" style="color: var(--accent)">★★★★★ · Terrace Lounge</span>
+            <p class="body-6">“Our society terrace turned into a warm candlelit gathering space. Everyone loved the calm, uncluttered styling.”</p>
+            <strong class="title-3" style="margin-top:6px">Rutuja &amp; Nikhil Jadhav</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="caption-3" style="color: var(--muted)">Common questions</span>
+          <h2 class="heading-4">Details hosts ask before booking</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <article class="faq-item">
+            <button class="faq-q title-3" type="button" aria-expanded="false">
+              <span>Which areas in Pimpri Chinchwad do you cover?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18"><use href="#ic-plus"/></svg></span>
+            </button>
+            <div class="faq-a body-6">
+              We handle home, terrace, lawn, and banquet hall setups across Pimpri, Chinchwad, Wakad, Pimple Saudagar, Hinjewadi, Nigdi, Akurdi, Ravet, and nearby Pune localities.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q title-3" type="button" aria-expanded="false">
+              <span>How many days in advance should we book?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18"><use href="#ic-plus"/></svg></span>
+            </button>
+            <div class="faq-a body-6">
+              For milestone birthdays, floral entrance gates, and custom theme backdrops, booking five to seven days ahead helps us reserve fresh flowers and printed boards. Shorter notice slots are confirmed on WhatsApp based on availability.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q title-3" type="button" aria-expanded="false">
+              <span>Can we customize colours, themes, and name cutouts?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18"><use href="#ic-plus"/></svg></span>
+            </button>
+            <div class="faq-a body-6">
+              Yes. Every backdrop, balloon palette, floral combination, and name cutout is matched to your venue lighting and occasion before work begins.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q title-3" type="button" aria-expanded="false">
+              <span>Do you arrange setups for apartments and home terraces?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18"><use href="#ic-plus"/></svg></span>
+            </button>
+            <div class="faq-a body-6">
+              Yes. Many of our celebrations take place in living rooms, society clubhouses, poolside decks, and private terraces, scaled cleanly to fit the available space.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q title-3" type="button" aria-expanded="false">
+              <span>How do pricing and booking confirmation work?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18"><use href="#ic-plus"/></svg></span>
+            </button>
+            <div class="faq-a body-6">
+              Send your event date, locality, and a reference photo on WhatsApp. We share a clear quote upfront with no consultation fee, and lock your date once you approve the plan.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-q title-3" type="button" aria-expanded="false">
+              <span>Do you handle teardown and cleanup after the event?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18"><use href="#ic-plus"/></svg></span>
+            </button>
+            <div class="faq-a body-6">
+              Yes. Our crew returns at the agreed time after your function to dismantle stands, arches, lighting, and floral frames neatly so your venue is left clear.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FINAL CTA -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-info">
+            <span class="caption-3" style="color: var(--muted)">Start planning</span>
+            <h2 class="heading-4">Check availability for your event date</h2>
+            <p class="body-3">No consultation fee and no obligation. Share your date and venue details to receive a clear quote directly on WhatsApp.</p>
+
+            <ul class="info-list">
+              <li class="info-row">
+                <svg aria-hidden="true"><use href="#ic-phone"/></svg>
+                <div>
+                  <span class="caption-4" style="color: var(--muted); display:block">Phone and WhatsApp</span>
+                  <a class="title-3" href="tel:+918856928827">+91 88569 28827</a>
+                </div>
+              </li>
+              <li class="info-row">
+                <svg aria-hidden="true"><use href="#ic-pin"/></svg>
+                <div>
+                  <span class="caption-4" style="color: var(--muted); display:block">Service area</span>
+                  <span class="title-3">Pimpri Chinchwad, Maharashtra</span>
+                </div>
+              </li>
+            </ul>
+
+            <div>
+              <a class="btn btn-outline button-sm wa-link" href="#contact" data-msg="Hello Enrich Decoration and Event Management, I would like to check date availability.">
+                <svg aria-hidden="true"><use href="#ic-wa"/></svg>
+                <span>Chat directly on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="inquiry-form" id="inquiryForm" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label class="body-5" for="clientName">Your name</label>
+                <input class="input body-3" id="clientName" name="name" type="text" placeholder="Aditi Deshmukh" autocomplete="name" required>
+                <span class="field-error caption-4" id="errName" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label class="body-5" for="eventType">Occasion</label>
+                <select class="input body-3" id="eventType" name="occasion">
+                  <option value="Floral entrance and hall decor">Floral entrance and hall decor</option>
+                  <option value="Milestone birthday">Milestone birthday</option>
+                  <option value="Kids or poolside birthday">Kids or poolside birthday</option>
+                  <option value="Terrace or festive gathering">Terrace or festive gathering</option>
+                  <option value="Naming or family function">Naming or family function</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="body-5" for="locality">Locality in Pimpri Chinchwad</label>
+                <input class="input body-3" id="locality" name="locality" type="text" placeholder="Wakad, Nigdi, Pimple Saudagar" required>
+                <span class="field-error caption-4" id="errLocality" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label class="body-5" for="eventDate">Event date</label>
+                <input class="input body-3" id="eventDate" name="date" type="date">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="body-5" for="notes">Theme or venue notes</label>
+              <textarea class="input body-3" id="notes" name="notes" placeholder="Home living room, terrace, or banquet hall, preferred colours, approximate guest count"></textarea>
+            </div>
+
+            <button class="btn btn-primary button-md" type="submit">
+              <svg aria-hidden="true"><use href="#ic-wa"/></svg>
+              <span>Plan your event on WhatsApp</span>
+            </button>
+
+            <p class="caption-2 form-status" id="formStatus" aria-live="polite">Opens WhatsApp with your event details filled in.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <p class="caption-2">© <span id="year"></span> Enrich Decoration and Event Management, Pimpri Chinchwad</p>
+        <div class="footer-links">
+          <button class="footer-link-btn caption-2" type="button" data-legal="privacy">Privacy policy</button>
+          <button class="footer-link-btn caption-2" type="button" data-legal="terms">Booking terms</button>
+          <a class="footer-link-btn caption-2" href="#top">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX DIALOG -->
+  <dialog id="lightbox" aria-label="Full setup photo">
+    <div class="dialog-card">
+      <img class="dialog-img" id="lbImg" alt="">
+      <div class="dialog-bar">
+        <div>
+          <p class="title-3" id="lbTitle"></p>
+          <p class="caption-2" id="lbDesc" style="color: var(--muted)"></p>
+        </div>
+        <button class="btn btn-outline button-sm" type="button" id="lbClose" aria-label="Close photo viewer">
+          <svg aria-hidden="true"><use href="#ic-close"/></svg>
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- LEGAL INFO DIALOG -->
+  <dialog id="legalDialog" aria-label="Business policy">
+    <div class="legal-card">
+      <h3 class="heading-6" id="legalTitle"></h3>
+      <p class="body-6" id="legalBody"></p>
+      <div>
+        <button class="btn btn-dark button-sm" type="button" id="legalClose">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    document.documentElement.classList.add('js');
+
+    const CONFIG = {
+      business: 'Enrich Decoration and Event Management',
+      whatsapp: '918856928827',
+      city: 'Pimpri Chinchwad'
+    };
+
+    const buildWaUrl = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+
+    // Wire all WhatsApp buttons
+    document.querySelectorAll('.wa-link').forEach(link => {
+      const msg = link.dataset.msg || `Hello ${CONFIG.business}, I would like to enquire about event decor in ${CONFIG.city}.`;
+      link.href = buildWaUrl(msg);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Image load fade
+    document.querySelectorAll('img[data-fade]').forEach(img => {
+      const mark = () => img.classList.add('is-loaded');
+      if (img.complete) mark();
+      else img.addEventListener('load', mark, { once: true });
+    });
+
+    // Mobile full height drawer
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    const setDrawer = open => {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      mobileDrawer.classList.toggle('is-open', open);
+      mobileDrawer.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setDrawer(!isOpen);
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setDrawer(false));
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setDrawer(false);
+        menuToggle.focus();
+      }
+    });
+
+    // Active section indicator in floating nav
+    const navLinks = document.querySelectorAll('.nav-links a[data-nav]');
+    const navSections = Array.from(navLinks)
+      .map(a => document.getElementById(a.dataset.nav))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window) {
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(a => {
+              if (a.dataset.nav === entry.target.id) a.setAttribute('aria-current', 'location');
+              else a.removeAttribute('aria-current');
+            });
+          }
+        });
+      }, { rootMargin: '-40% 0px -50% 0px' });
+
+      navSections.forEach(sec => navObserver.observe(sec));
+    }
+
+    // Scroll reveal once (B7)
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach(el => revealObserver.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-in'));
+    }
+
+    // Mandatory Tagline Word Reveal (B11) with rAF throttled scroll
+    const taglineEl = document.getElementById('taglineReveal');
+    if (taglineEl) {
+      const words = taglineEl.textContent.trim().split(/\s+/);
+      taglineEl.innerHTML = words.map(w => `<span class="reveal-word">${w}</span>`).join(' ');
+      const wordSpans = Array.from(taglineEl.querySelectorAll('.reveal-word'));
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reducedMotion) {
+        wordSpans.forEach(s => s.classList.add('is-lit'));
+      } else {
+        let ticking = false;
+        const updateTagline = () => {
+          ticking = false;
+          const rect = taglineEl.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const start = vh * 0.85;
+          const end = vh * 0.25;
+          const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+          const activeCount = Math.round(progress * wordSpans.length);
+          wordSpans.forEach((span, idx) => {
+            span.classList.toggle('is-lit', idx < activeCount);
+          });
+        };
+
+        const onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateTagline);
+          }
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        updateTagline();
+      }
+    }
+
+    // Gallery category filter
+    const filterButtons = document.querySelectorAll('.filter-tab');
+    const cards = document.querySelectorAll('.work-card');
+    const emptyState = document.getElementById('emptyState');
+
+    const applyFilter = cat => {
+      let visible = 0;
+      cards.forEach(card => {
+        const match = cat === 'all' || card.dataset.cat === cat;
+        card.classList.toggle('is-hidden', !match);
+        if (match) visible += 1;
+      });
+      filterButtons.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.filter === cat));
+      });
+      emptyState.classList.toggle('is-visible', visible === 0);
+    };
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    document.getElementById('resetFilter').addEventListener('click', () => applyFilter('all'));
+
+    // Lightbox modal
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbDesc = document.getElementById('lbDesc');
+
+    document.querySelectorAll('.work-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lbImg.src = btn.dataset.src;
+        lbImg.alt = btn.dataset.title;
+        lbTitle.textContent = btn.dataset.title;
+        lbDesc.textContent = btn.dataset.desc;
+        if (lightbox.showModal) lightbox.showModal();
+        else lightbox.setAttribute('open', '');
+      });
+    });
+
+    document.getElementById('lbClose').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) lightbox.close();
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const opening = !item.classList.contains('is-open');
+        document.querySelectorAll('.faq-item.is-open').forEach(openItem => {
+          openItem.classList.remove('is-open');
+          openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+        if (opening) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // Inquiry form validation + WhatsApp handoff
+    const form = document.getElementById('inquiryForm');
+    const nameInput = document.getElementById('clientName');
+    const localityInput = document.getElementById('locality');
+    const errName = document.getElementById('errName');
+    const errLocality = document.getElementById('errLocality');
+    const formStatus = document.getElementById('formStatus');
+
+    const clearError = (input, errEl) => {
+      input.removeAttribute('aria-invalid');
+      errEl.textContent = '';
+    };
+
+    nameInput.addEventListener('input', () => clearError(nameInput, errName));
+    localityInput.addEventListener('input', () => clearError(localityInput, errLocality));
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let valid = true;
+
+      if (!nameInput.value.trim()) {
+        nameInput.setAttribute('aria-invalid', 'true');
+        errName.textContent = 'Enter your name to continue.';
+        if (valid) nameInput.focus();
+        valid = false;
+      }
+
+      if (!localityInput.value.trim()) {
+        localityInput.setAttribute('aria-invalid', 'true');
+        errLocality.textContent = 'Enter your locality in Pimpri Chinchwad.';
+        if (valid) localityInput.focus();
+        valid = false;
+      }
+
+      if (!valid) {
+        formStatus.textContent = 'Check the highlighted fields above.';
+        formStatus.style.color = 'var(--error)';
+        return;
+      }
+
+      const occasion = document.getElementById('eventType').value;
+      const dateVal = document.getElementById('eventDate').value;
+      const notesVal = document.getElementById('notes').value.trim();
+
+      const lines = [
+        `Hello ${CONFIG.business},`,
+        `Name: ${nameInput.value.trim()}`,
+        `Occasion: ${occasion}`,
+        `Locality: ${localityInput.value.trim()}, ${CONFIG.city}`
+      ];
+      if (dateVal) lines.push(`Event date: ${dateVal}`);
+      if (notesVal) lines.push(`Details: ${notesVal}`);
+
+      formStatus.style.color = 'var(--accent)';
+      formStatus.textContent = 'Opening WhatsApp with your event details.';
+      window.open(buildWaUrl(lines.join('\n')), '_blank', 'noopener,noreferrer');
+    });
+
+    // Legal dialog
+    const legalDialog = document.getElementById('legalDialog');
+    const legalTitle = document.getElementById('legalTitle');
+    const legalBody = document.getElementById('legalBody');
+    const legalCopy = {
+      privacy: {
+        title: 'Privacy policy',
+        body: 'Details typed into the booking form are not stored on any server. Submitting the form simply prepares a WhatsApp message on your device so you can chat directly with Enrich Decoration and Event Management.'
+      },
+      terms: {
+        title: 'Booking terms',
+        body: 'Quotes depend on venue dimensions, flower availability, and custom print work. Setup timings, electricity access, and teardown windows are confirmed over WhatsApp before any date is reserved.'
+      }
+    };
+
+    document.querySelectorAll('[data-legal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const entry = legalCopy[btn.dataset.legal];
+        if (!entry) return;
+        legalTitle.textContent = entry.title;
+        legalBody.textContent = entry.body;
+        if (legalDialog.showModal) legalDialog.showModal();
+        else legalDialog.setAttribute('open', '');
+      });
+    });
+
+    document.getElementById('legalClose').addEventListener('click', () => legalDialog.close());
+    legalDialog.addEventListener('click', e => {
+      if (e.target === legalDialog) legalDialog.close();
+    });
+  </script>
+</body>
+</html>

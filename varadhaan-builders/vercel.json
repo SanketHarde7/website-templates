@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Vardhan-Urban-Spaces-Refined-Single-File.html"
+    }
+  ]
+}

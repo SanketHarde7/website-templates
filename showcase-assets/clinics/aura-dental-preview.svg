@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7FAFC"/>
+      <stop offset="100%" stop-color="#E3EEF6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgD)"/>
+  <circle cx="670" cy="390" r="170" fill="#149685" fill-opacity="0.1"/>
+  <text x="48" y="114" font-size="12" font-weight="700" letter-spacing="1.4" fill="#149685" font-family="monospace">3D INTRAORAL SMILE STUDIO</text>
+  <text x="48" y="160" font-size="30" font-weight="600" fill="#0F2947" font-family="Georgia, serif">Precision Dentistry</text>
+  <text x="48" y="198" font-size="27" font-style="italic" fill="#149685" font-family="Georgia, serif">&amp; Invisible Aligners</text>
+  <rect x="48" y="238" width="320" height="142" rx="20" fill="#FFFFFF" stroke="#D4E2EE"/>
+  <path d="M96 326 Q208 256 320 326" fill="none" stroke="#149685" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#F7FAFC" stroke="#0F2947" stroke-width="2">
+    <rect x="164" y="270" width="24" height="32" rx="7"/>
+    <rect x="192" y="266" width="32" height="36" rx="8"/>
+    <rect x="228" y="270" width="24" height="32" rx="7"/>
+  </g>
+  <text x="208" y="356" text-anchor="middle" font-size="12" font-weight="600" fill="#435466" font-family="sans-serif">0% EMI Planner · 7-Step Sterilization</text>
+  <rect x="404" y="84" width="346" height="300" rx="24" fill="#0F2947"/>
+  <text x="436" y="130" font-size="12" letter-spacing="1.5" fill="#7EE3D6" font-family="monospace">SPECIALIST MDS TEAM</text>
+  <rect x="436" y="152" width="282" height="60" rx="14" fill="#183A61"/>
+  <text x="456" y="179" font-size="16" font-weight="600" fill="#FFFFFF" font-family="Georgia, serif">Clear Aligners &amp; 3D Scan</text>
+  <text x="456" y="199" font-size="12" fill="#B4C8DE" font-family="sans-serif">6–12 Months · Bracket-Free</text>
+  <rect x="436" y="224" width="282" height="60" rx="14" fill="#183A61"/>
+  <text x="456" y="251" font-size="16" font-weight="600" fill="#FFFFFF" font-family="Georgia, serif">Guided Keyhole Implants</text>
+  <text x="456" y="271" font-size="12" fill="#B4C8DE" font-family="sans-serif">CBCT Planned · Painless Protocol</text>
+  <rect x="436" y="296" width="282" height="60" rx="14" fill="#149685"/>
+  <text x="456" y="323" font-size="16" font-weight="600" fill="#FFFFFF" font-family="Georgia, serif">Class-B Autoclave Standard</text>
+  <text x="456" y="343" font-size="12" fill="#E3FAF6" font-family="sans-serif">4.9 ★ (780+ Patient Reviews)</text>
+</svg>

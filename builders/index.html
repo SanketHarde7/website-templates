@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aarohan Urban Spaces | Luxury Residential, Commercial &amp; Redevelopment Builders</title>
+  <meta name="description" content="Aarohan Urban Spaces crafts enduring luxury residential towers, Grade-A commercial hubs, and transparent cooperative society redevelopments across Thane and Mumbai since 1998.">
+  <meta name="theme-color" content="#161514">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aarohan Urban Spaces | Luxury Residential &amp; Redevelopment Builders">
+  <meta property="og:description" content="Enduring luxury residential towers, Grade-A commercial hubs, and transparent cooperative society redevelopments across Thane and Mumbai.">
+  <meta property="og:image" content="images/hero-skyline.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161514'/%3E%3Cpath d='M16 46L32 16l16 30h-6l-10-19-10 19h-6z' fill='%23D9AD5B'/%3E%3C/svg%3E">
+
+  <!-- Editorial Typography Pairing: Cormorant Garamond (High-Contrast Display & Italic) + Plus Jakarta Sans + Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Subtle Architectural Structural Grid Lines & Right-Edge Scroll Progress -->
+  <div class="arch-grid-bg" aria-hidden="true"></div>
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scrollRailFill"></div>
+  </div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand-mark" aria-label="Aarohan Urban Spaces Home">
+        <span class="brand-monogram" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M4 20L12 4L20 20" />
+            <path d="M7.5 14H16.5" />
+            <path d="M9.5 20V14" />
+            <path d="M14.5 20V14" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="headerBrandName">AAROHAN</span>
+          <span class="brand-sub" id="headerBrandSub">URBAN SPACES</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">Legacy</a>
+
+        <div class="nav-dropdown-wrap">
+          <a href="#projects" class="nav-link">
+            Projects
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </a>
+          <div class="nav-dropdown" role="menu">
+            <a href="#projects" class="dropdown-item" data-filter-jump="ongoing" role="menuitem">
+              <span class="dropdown-item-tag">Residential</span>
+              <strong>Ongoing Landmarks</strong>
+              <span>Sky villas &amp; biophilic towers</span>
+            </a>
+            <a href="#projects" class="dropdown-item" data-filter-jump="redevelopment" role="menuitem">
+              <span class="dropdown-item-tag">Urban Renewal</span>
+              <strong>Redevelopment</strong>
+              <span>Housing society transformations</span>
+            </a>
+            <a href="#projects" class="dropdown-item" data-filter-jump="commercial" role="menuitem">
+              <span class="dropdown-item-tag">Workspaces</span>
+              <strong>Commercial Hubs</strong>
+              <span>Column-free Grade-A studios</span>
+            </a>
+            <a href="#projects" class="dropdown-item" data-filter-jump="ready" role="menuitem">
+              <span class="dropdown-item-tag">OC Received</span>
+              <strong>Ready to Move</strong>
+              <span>Immediate possession homes</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="#process" class="nav-link">Craft</a>
+        <a href="#redevelopment" class="nav-link">Redevelopment</a>
+        <a href="#configurator" class="nav-link">Residence Planner</a>
+        <a href="#journal" class="nav-link">Journal</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--outline btn--sm" data-open-inquiry="Society Redevelopment Feasibility">
+          Society Desk
+        </button>
+        <button type="button" class="btn btn--primary btn--sm" data-open-inquiry="Private Site Visit">
+          Book Preview
+        </button>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button type="button" class="mobile-drawer-close" id="mobileCloseBtn" aria-label="Close Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="mobile-nav-list">
+      <a href="#about" data-mobile-link>Legacy &amp; Ethos <span>01</span></a>
+      <a href="#projects" data-mobile-link>Signature Projects <span>02</span></a>
+      <a href="#process" data-mobile-link>Design &amp; R&amp;D <span>03</span></a>
+      <a href="#redevelopment" data-mobile-link>Redevelopment <span>04</span></a>
+      <a href="#configurator" data-mobile-link>Residence Planner <span>05</span></a>
+      <a href="#contact" data-mobile-link>Contact &amp; RERA Desk <span>06</span></a>
+    </div>
+    <div>
+      <p style="font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; color: var(--brass);">DIRECT CONCIERGE</p>
+      <p style="margin-top: 6px; font-size: 1.05rem;">+91 22 4890 7200 &middot; concierge@aarohanurban.com</p>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ===================== 1. CINEMATIC HERO ===================== -->
+    <section class="hero" aria-label="Featured Horizon">
+      <div class="hero-media">
+        <img src="images/hero-skyline.jpg" alt="Aarohan Urban Spaces cantilevered dusk residential tower and infinity pool overlooking skyline">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="wrap hero-content">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="hero-kicker-dot" aria-hidden="true"></span>
+              <span>EST. 1998 &middot; THANE &amp; MUMBAI METROPOLITAN</span>
+            </div>
+            <h1 class="hero-title">
+              Crafting Skyline <em>Legacies</em> That Endure
+            </h1>
+            <p class="hero-lead">
+              Sculpted in honed travertine, acoustic glass, and daylight geometry. We partner with families and cooperative housing societies to deliver landmark residences—always on time, without compromise.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn btn--primary">
+                Explore Portfolio
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#redevelopment" class="btn btn--ghost-light">
+                Society Redevelopment
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Flagship Residence Switcher -->
+          <aside class="hero-spotlight" aria-label="Featured Developments Switcher">
+            <div class="hero-spotlight-top">
+              <span>FLAGSHIP SPOTLIGHT</span>
+              <span id="heroSpotCategory">ONGOING</span>
+            </div>
+            <div class="hero-spotlight-body">
+              <img src="images/project-crest.jpg" alt="" class="hero-spotlight-thumb" id="heroSpotImg">
+              <div>
+                <div class="hero-spotlight-title" id="heroSpotName">Aarohan Crest</div>
+                <div class="hero-spotlight-meta" id="heroSpotMeta">Pokhran Road 2 &middot; 3 &amp; 4 BHK Sky Villas</div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--brass); margin-top: 8px;" id="heroSpotPrice">From &#8377; 3.45 Cr* &middot; RERA Registered</div>
+              </div>
+            </div>
+            <div class="hero-spotlight-nav">
+              <div class="spotlight-dots" id="heroSpotDots" role="tablist" aria-label="Select featured project"></div>
+              <button type="button" class="nav-link" id="heroSpotOpenBtn" style="font-size: 0.68rem; color: #FFFFFF;">
+                Inspect Case Study &rarr;
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Grounded Legacy Metrics Bar & Scroll Pill -->
+      <div class="hero-metrics-bar">
+        <div class="wrap metrics-grid" id="metricsContainer">
+          <!-- Hydrated from js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. BRAND LEGACY & ABOUT ===================== -->
+    <section class="section section--ivory" id="about">
+      <div class="edge-watermark edge-watermark--right" aria-hidden="true">ABOUT US</div>
+      <div class="wrap">
+        <div class="about-intro-head reveal">
+          <span class="eyebrow">Architectural Stewardship Since 1998</span>
+          <h2 class="display-title" style="margin-top: 12px;">
+            Elevating Urban Living With <em>Quiet Permanence</em>
+          </h2>
+        </div>
+
+        <div class="about-split">
+          <div class="arch-offset-frame reveal">
+            <div class="arch-offset-img-wrap">
+              <img src="images/about-interior.jpg" alt="Double-height travertine penthouse living gallery at golden dusk">
+            </div>
+            <div class="arch-offset-caption">
+              POKHRAN ROAD II &middot; MODEL RESIDENCE GALLERY
+            </div>
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow">01 / Our Philosophy</span>
+            <h3 class="display-title display-title--dark" style="font-size: clamp(2rem, 3.2vw, 3rem); margin-top: 10px;">
+              Built for Three Generations, Not Four Quarters
+            </h3>
+            <p class="subtitle-script">Redefining stone craft, daylight, and neighborly trust</p>
+
+            <p class="body-copy" style="margin-top: 18px;">
+              For nearly three decades across Thane and Mumbai's eastern corridor, Aarohan Urban Spaces has treated residential construction as permanent civic architecture rather than speculative real estate.
+            </p>
+            <p class="body-copy" style="margin-top: 12px;">
+              Every structure combines debt-free land stewardship, honest MahaRERA carpet sheets, and serene biophilic courtyards—resulting in 19 landmark cooperative society redevelopments and 3,850+ keys handed over right on schedule.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar-item">
+                <strong>100% On-Time OC</strong>
+                <span>Zero delayed or stalled commitments since 1998</span>
+              </div>
+              <div class="pillar-item">
+                <strong>MahaRERA Transparent</strong>
+                <span>Open escrow ledgers &amp; clear carpet schedules</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="#process" class="btn btn--primary">
+                Explore Engineering Process
+              </a>
+              <button type="button" class="btn btn--outline" data-open-inquiry="Corporate Credentials Dossier">
+                Request Credentials Book
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. ARCHITECTURAL CRAFT PROCESS ===================== -->
+    <section class="section section--stone" id="process">
+      <div class="wrap">
+        <div class="section-header-line reveal">
+          <div>
+            <span class="eyebrow">02 / Method &amp; Discipline</span>
+            <h2 class="display-title" style="margin-top: 8px;">We Bring Ideas To Life</h2>
+          </div>
+          <div class="line-extend" aria-hidden="true"></div>
+        </div>
+
+        <div class="process-tabs-wrap">
+          <div class="process-step-list reveal" id="processStepsList" role="tablist" aria-label="Construction Methodology Steps">
+            <!-- Hydrated by app.js -->
+          </div>
+
+          <div class="process-detail-card reveal" id="processDetailCard" aria-live="polite">
+            <!-- Hydrated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. SIGNATURE PORTFOLIO ===================== -->
+    <section class="section section--ivory" id="projects">
+      <div class="edge-watermark edge-watermark--right" aria-hidden="true">PORTFOLIO</div>
+      <div class="wrap">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="eyebrow">03 / Curated Developments</span>
+            <h2 class="display-title" style="margin-top: 8px;">
+              Crafted To Be <br>Remembered <em>Every Day</em>
+            </h2>
+          </div>
+          <button type="button" class="btn btn--outline" data-open-inquiry="Complete Project Portfolio Brochure">
+            Download Master Brochure
+          </button>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter Developments">
+          <button type="button" class="filter-tab is-active" data-filter="all">All Landmarks</button>
+          <button type="button" class="filter-tab" data-filter="ongoing">Ongoing</button>
+          <button type="button" class="filter-tab" data-filter="redevelopment">Redevelopment</button>
+          <button type="button" class="filter-tab" data-filter="commercial">Commercial</button>
+          <button type="button" class="filter-tab" data-filter="ready">Ready to Move</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Hydrated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. URBAN REDEVELOPMENT SPOTLIGHT ===================== -->
+    <section class="section section--stone" id="redevelopment">
+      <div class="wrap">
+        <div class="redev-grid">
+          <div class="arch-portal-wrap reveal">
+            <div class="arch-portal-glow" aria-hidden="true"></div>
+            <div class="arch-portal-frame">
+              <img src="images/redevelopment-arch.jpg" alt="Monolithic travertine archway framing a tranquil residential courtyard sanctuary">
+            </div>
+            <div class="arch-portal-badge">
+              <strong>19+</strong>
+              <span>Societies Transformed</span>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow">04 / Cooperative Society Renewal</span>
+            <h2 class="display-title" style="margin-top: 10px;">
+              Redevelopment Built On <em>Unshakeable Trust</em>
+            </h2>
+            <p class="subtitle-script">Irrevocable bank guarantees &amp; respectful member care</p>
+            <p class="body-copy" style="margin-top: 16px;">
+              Transforming a 40-year-old neighborhood society demands financial strength as much as architectural grace. Our dedicated Redevelopment Charter safeguards managing committees and senior residents from first feasibility study to possession keys.
+            </p>
+
+            <div class="redev-phases" id="redevPhasesGrid">
+              <!-- Hydrated by app.js -->
+            </div>
+
+            <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px;">
+              <button type="button" class="btn btn--primary" data-open-inquiry="Society Redevelopment Feasibility Audit">
+                Book Committee Feasibility Audit
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. INTERACTIVE RESIDENCE PLANNER ===================== -->
+    <section class="section section--ivory" id="configurator">
+      <div class="wrap">
+        <div class="section-header-line reveal">
+          <div>
+            <span class="eyebrow">05 / Interactive Studio Tool</span>
+            <h2 class="display-title" style="margin-top: 8px;">Plan Your Residence</h2>
+          </div>
+          <div class="line-extend" aria-hidden="true"></div>
+        </div>
+
+        <div class="configurator-card reveal">
+          <div class="config-left">
+            <h3 style="font-family: var(--font-serif); font-size: 2rem; font-weight: 500; color: #FFFFFF;">
+              Configure Carpet, Elevation &amp; Estimate
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--ink-on-dark-muted); margin-top: 6px;">
+              Explore indicative ticket pricing, RERA carpet area, and EMI projections across our developments.
+            </p>
+
+            <div class="config-group">
+              <div class="config-label"><span>01 / Select Development</span></div>
+              <div class="config-options" style="grid-template-columns: repeat(2, 1fr);" id="cfgProjectOpts">
+                <!-- Hydrated by app.js -->
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-label"><span>02 / Residence Typology</span></div>
+              <div class="config-options" id="cfgTypologyOpts">
+                <!-- Hydrated by app.js -->
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-label">
+                <span>03 / Preferred Horizon Level</span>
+                <strong style="color: var(--brass);" id="cfgFloorReadout">Level 18</strong>
+              </div>
+              <input type="range" class="range-slider" id="cfgFloorSlider" min="4" max="38" value="18" aria-label="Preferred Floor Level">
+              <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.62rem; color: var(--ink-on-dark-muted); margin-top: 6px;">
+                <span>PODIUM LEVEL 04</span>
+                <span>MID SKY LEVEL 20</span>
+                <span>CROWN LEVEL 38</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="config-right">
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terracotta);">INDICATIVE ALL-IN GUIDE</span>
+              <div class="config-summary-price" id="cfgPriceOutput">&#8377; 3.68 Cr*</div>
+              <p style="font-size: 0.84rem; color: var(--ink-on-dark-muted); margin-top: 8px;" id="cfgEmiOutput">
+                Est. Home Loan EMI ~ &#8377; 2.48 L / mo (80% LTV · 20 Yrs @ 8.5%)
+              </p>
+            </div>
+
+            <div class="config-breakdown">
+              <div class="breakdown-row">
+                <span>Selected Landmark</span>
+                <strong id="cfgSummaryProject">Aarohan Crest</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>RERA Carpet + Exclusive Deck</span>
+                <strong id="cfgSummaryArea">1,420 + 210 Sq. Ft.</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Target Possession / Status</span>
+                <strong id="cfgSummaryPossession">Dec 2027</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>MahaRERA Registration</span>
+                <strong id="cfgSummaryRera">P51700054821</strong>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <button type="button" class="btn btn--primary" id="cfgReserveBtn" style="flex: 1;">
+                Request Official Cost Sheet
+              </button>
+              <button type="button" class="btn btn--ghost-light" id="cfgInspectProjectBtn">
+                View Project Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. AWARDS & HONORS ===================== -->
+    <section class="section section--stone" id="awards">
+      <div class="wrap">
+        <div style="text-align: center; max-width: 640px; margin-inline: auto; margin-bottom: 48px;" class="reveal">
+          <span class="eyebrow">06 / Audited Recognition</span>
+          <h2 class="display-title" style="margin-top: 10px;">Awards &amp; Ratings</h2>
+          <p class="subtitle-script">Independent verification of structural integrity &amp; delivery</p>
+        </div>
+
+        <div class="awards-grid" id="awardsGrid">
+          <!-- Hydrated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. HAPPY FAMILIES & VERIFIED STORIES ===================== -->
+    <section class="section section--ivory" id="stories">
+      <div class="wrap">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="eyebrow">07 / Voices of Residents</span>
+            <h2 class="display-title" style="margin-top: 8px;">Our Happy Homeowners</h2>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; color: var(--terracotta);">
+            4.9 / 5.0 VERIFIED HANDOVER RATING
+          </span>
+        </div>
+
+        <div class="stories-grid">
+          <div class="handover-visual reveal">
+            <img src="images/club-rooftop.jpg" alt="Residents enjoying twilight infinity reflection pool and pergola lounge at Aarohan clubhouse">
+            <div class="handover-caption-bar">
+              <span style="font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.16em; color: var(--brass);">SKY CLUBHOUSE AT ARANYA SKYBRIDGE</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.75rem; font-weight: 500; margin-top: 4px;">
+                280+ Families Moved In Ahead of RERA Schedule
+              </h3>
+            </div>
+          </div>
+
+          <div class="reviews-stack reveal" id="reviewsStack">
+            <!-- Hydrated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 9. ARCHITECTURAL JOURNAL ===================== -->
+    <section class="section section--stone" id="journal">
+      <div class="edge-watermark edge-watermark--left" aria-hidden="true">JOURNAL</div>
+      <div class="wrap">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="eyebrow">08 / Editorial Perspectives</span>
+            <h2 class="display-title" style="margin-top: 8px;">Insights &amp; Material Notes</h2>
+          </div>
+          <span style="font-size: 0.9rem; color: var(--ink-secondary); max-width: 34ch;">
+            Field notes on cooperative society law, passive cooling facades, and modern residential engineering.
+          </span>
+        </div>
+
+        <div class="journal-grid" id="journalGrid">
+          <!-- Hydrated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 10. FAQ ACCORDION ===================== -->
+    <section class="section section--ivory" id="faq">
+      <div class="wrap">
+        <div class="faq-layout">
+          <div class="reveal">
+            <span class="eyebrow">09 / Clarity Before Commitment</span>
+            <h2 class="display-title" style="margin-top: 10px;">Frequently Asked Questions</h2>
+            <p class="body-copy" style="margin-top: 14px;">
+              Clear answers on MahaRERA carpet transparency, society redevelopment guarantees, bank loans, and post-handover maintenance.
+            </p>
+            <button type="button" class="btn btn--outline" style="margin-top: 24px;" data-open-inquiry="Direct Question for Legal/Sales Desk">
+              Speak With Advisory Desk
+            </button>
+          </div>
+
+          <div class="faq-list reveal" id="faqList">
+            <!-- Hydrated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 11. SIGNATURE BASALT FOOTER ===================== -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-watermark" aria-hidden="true">AAROHAN</div>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.18em; color: var(--brass);">CONCIERGE &amp; SITE PREVIEWS</span>
+          <h2 class="footer-form-title" style="margin-top: 8px;">Get In Touch With Our Advisory Studio</h2>
+          <form class="underline-form" id="footerInquiryForm" novalidate>
+            <div class="underline-row">
+              <input type="text" name="name" class="underline-input" placeholder="Full Name *" required aria-label="Full Name">
+              <input type="tel" name="phone" class="underline-input" placeholder="Mobile Number *" required aria-label="Mobile Number">
+            </div>
+            <div class="underline-row">
+              <input type="email" name="email" class="underline-input" placeholder="Email Address *" required aria-label="Email Address">
+              <select name="interest" class="underline-input" aria-label="Area of Interest">
+                <option value="Aarohan Crest">Aarohan Crest (3 &amp; 4 BHK)</option>
+                <option value="Aarohan Vasundhara">Aarohan Vasundhara (Vikhroli)</option>
+                <option value="Solaris Atelier">Solaris Atelier (Commercial)</option>
+                <option value="Aranya Skybridge">Aranya Skybridge (Ready OC)</option>
+                <option value="Society Redevelopment">Society Redevelopment Proposal</option>
+              </select>
+            </div>
+            <input type="text" name="message" class="underline-input" placeholder="Message or preferred site visit date" aria-label="Message">
+            <div style="margin-top: 8px;">
+              <button type="submit" class="btn btn--light">
+                Submit Inquiry
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#about">Our Legacy</a></li>
+            <li><a href="#process">Design &amp; R&amp;D</a></li>
+            <li><a href="#redevelopment">Society Redevelopment</a></li>
+            <li><a href="#configurator">Residence Planner</a></li>
+            <li><a href="#awards">Awards &amp; Ratings</a></li>
+            <li><a href="#journal">Editorial Journal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Flagship Projects</h3>
+          <ul class="footer-links" id="footerProjectLinks">
+            <!-- Hydrated by app.js -->
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Corporate House</h3>
+          <div class="footer-address">
+            <p id="footerAddressText">Level 14, Aarohan House, Pokhran Road No. 2, Thane West 400610, Maharashtra</p>
+            <div>
+              <span style="display: block; font-size: 0.72rem; color: var(--brass);">DIRECT PHONE</span>
+              <a href="tel:+912248907200" id="footerPhoneLink">+91 22 4890 7200</a>
+            </div>
+            <div>
+              <span style="display: block; font-size: 0.72rem; color: var(--brass);">EMAIL DESK</span>
+              <a href="mailto:concierge@aarohanurban.com" id="footerEmailLink">concierge@aarohanurban.com</a>
+            </div>
+            <div class="social-row">
+              <a href="#contact" class="social-btn" aria-label="Instagram" data-toast="Official social profiles link easily in js/data.js">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+              </a>
+              <a href="#contact" class="social-btn" aria-label="LinkedIn" data-toast="Official LinkedIn profile configured in js/data.js">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+              <a href="#contact" class="social-btn" aria-label="YouTube Walkthroughs" data-toast="Site construction film archive ready to connect">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer" id="footerReraNote"></p>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footerYear">2026</span> Aarohan Urban Spaces. All rights reserved.</span>
+        <div style="display: flex; gap: 20px;">
+          <a href="#faq">MahaRERA Disclosures</a>
+          <a href="#redevelopment">Society Charter</a>
+          <a href="#top">Back to Top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== DOCKED CONCIERGE BAR ===================== -->
+  <div class="concierge-dock" aria-label="Quick Contact Actions">
+    <a href="tel:+912248907200" class="dock-btn" aria-label="Call Sales Concierge" title="Call Sales Concierge">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+    </a>
+    <a href="https://wa.me/919820048900?text=Hello%20Aarohan%20Urban%20Spaces%2C%20I%20would%20like%20to%20request%20a%20project%20dossier." target="_blank" rel="noopener" class="dock-btn dock-btn--wa" aria-label="Chat on WhatsApp" title="WhatsApp Concierge">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+    </a>
+    <button type="button" class="dock-cta" data-open-inquiry="Instant Callback">
+      <span>Instant Callback</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M13 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===================== PROJECT CASE-STUDY DRAWER ===================== -->
+  <div class="modal-backdrop" id="projectDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerProjectTitle" aria-hidden="true">
+    <article class="case-drawer">
+      <button type="button" class="modal-close" id="closeDrawerBtn" aria-label="Close Case Study">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="drawer-hero">
+        <img src="" alt="" id="drawerHeroImg">
+        <div class="drawer-hero-overlay">
+          <span class="eyebrow" id="drawerProjectLoc" style="color: var(--brass);"></span>
+          <h2 class="display-title" id="drawerProjectTitle" style="color: #FFFFFF; margin-top: 8px;"></h2>
+          <p id="drawerProjectSub" style="color: rgba(244,239,230,0.88); margin-top: 6px; font-size: 1rem;"></p>
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-specs-strip" id="drawerSpecsStrip"></div>
+
+        <div>
+          <p class="subtitle-script" id="drawerQuote"></p>
+          <p class="body-copy" id="drawerDesc" style="margin-top: 12px;"></p>
+        </div>
+
+        <!-- Visual Switcher: Exterior / Interior / Club / Interactive Floor Plan -->
+        <div>
+          <div class="drawer-tabs" role="tablist">
+            <button type="button" class="drawer-tab is-active" data-drawer-tab="exterior">Exterior</button>
+            <button type="button" class="drawer-tab" data-drawer-tab="interior">Interiors</button>
+            <button type="button" class="drawer-tab" data-drawer-tab="club">Sky Deck</button>
+            <button type="button" class="drawer-tab" data-drawer-tab="floorplan">Floor Plan Blueprint</button>
+          </div>
+          <div id="drawerGalleryStage" style="margin-top: 16px; border: 1px solid var(--rule-light); background: var(--bg-paper); overflow: hidden;"></div>
+        </div>
+
+        <div>
+          <h3 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: 14px;">Curated Amenities</h3>
+          <div class="amenities-mini-grid" id="drawerAmenities"></div>
+        </div>
+
+        <div>
+          <h3 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: 10px;">Neighborhood Connectivity</h3>
+          <div class="connectivity-table" id="drawerConnectivity"></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 24px; background: var(--bg-stone); border-left: 3px solid var(--terracotta);">
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; color: var(--terracotta);">MAHARERA REGISTERED</span>
+            <div style="font-weight: 600; margin-top: 2px;" id="drawerReraFooter"></div>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn btn--outline" id="drawerBrochureBtn">Download Floor Brochure</button>
+            <button type="button" class="btn btn--primary" id="drawerVisitBtn">Book Private Tour</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ===================== INQUIRY MODAL (On-Demand, Never Blocks Hero Load) ===================== -->
+  <div class="modal-backdrop modal-backdrop--center" id="inquiryModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="inquiryModalTitle" aria-hidden="true">
+    <div class="inquiry-dialog">
+      <button type="button" class="modal-close" id="closeInquiryBtn" aria-label="Close Inquiry Form">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <span style="font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.18em; color: var(--brass);">PRIORITY ADVISORY DESK</span>
+      <h2 class="display-title display-title--light" id="inquiryModalTitle" style="font-size: 2.3rem; margin-top: 8px;">Enquire Now</h2>
+      <p style="font-size: 0.88rem; color: var(--ink-on-dark-muted); margin-top: 8px;">
+        Receive official floor plans, MahaRERA schedules, or arrange a private architect-led walkthrough.
+      </p>
+
+      <form class="underline-form" id="modalInquiryForm" style="margin-top: 24px;" novalidate>
+        <input type="text" name="name" class="underline-input" placeholder="Your Full Name *" required aria-label="Your Full Name">
+        <input type="tel" name="phone" class="underline-input" placeholder="Phone / WhatsApp Number *" required aria-label="Phone Number">
+        <input type="email" name="email" class="underline-input" placeholder="Email Address" aria-label="Email Address">
+        <input type="text" name="subject" id="modalInquirySubject" class="underline-input" placeholder="Project or Inquiry Topic" aria-label="Project or Inquiry Topic">
+        <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.78rem; color: var(--ink-on-dark-muted); margin-top: 6px; cursor: pointer;">
+          <input type="checkbox" checked style="margin-top: 4px; accent-color: var(--terracotta);">
+          <span>I authorize Aarohan Urban Spaces to contact me with official floor plans and site tour availability (DND override).</span>
+        </label>
+        <button type="submit" class="btn btn--primary" style="margin-top: 8px; width: 100%;">
+          Confirm Priority Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== JOURNAL ARTICLE MODAL ===================== -->
+  <div class="modal-backdrop modal-backdrop--center" id="journalModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="journalModalTitle" aria-hidden="true">
+    <div class="inquiry-dialog" style="background: var(--bg-ivory); color: var(--ink-primary); width: min(680px, 100%); max-height: 88vh; overflow-y: auto;">
+      <button type="button" class="modal-close" id="closeJournalBtn" aria-label="Close Article">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <span class="journal-tag" id="journalModalTag"></span>
+      <h2 class="display-title display-title--dark" id="journalModalTitle" style="font-size: clamp(1.8rem, 3vw, 2.5rem); margin-top: 10px;"></h2>
+      <img src="" alt="" id="journalModalImg" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; margin-block: 20px;">
+      <p class="body-copy" id="journalModalBody"></p>
+      <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule-light); display: flex; justify-content: flex-end;">
+        <button type="button" class="btn btn--primary" id="journalConsultBtn">Speak With Advisory Desk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

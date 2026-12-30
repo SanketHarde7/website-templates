@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Webfolio | Live Websites &amp; Client Demos</title>
+  <meta name="description" content="Explore 14 live mobile-first websites for Events, Clinics, Builders &amp; E-Commerce. Tap any card to preview mobile &amp; desktop.">
+  <meta name="theme-color" content="#F6F2E9">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Webfolio — Live Website Demos">
+  <meta property="og:description" content="Mobile-first portfolio showcasing 14 live websites across Events, Clinics, Builders &amp; Commerce.">
+  <meta property="og:image" content="builders/images/hero-skyline.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Webfolio — Live Website Demos",
+    "description": "Mobile-first portfolio showcasing 14 live websites across Events, Clinics, Builders & Commerce."
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("hub-theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (_) {}
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23EC4899'/%3E%3Cstop offset='55%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%230E0F14'/%3E%3Ccircle cx='49' cy='15' r='6' fill='url(%23g)'/%3E%3Cpath d='M15 21l7 24h5l5-15 5 15h5l7-24h-5.4l-4.2 16-4.4-16h-4l-4.4 16-4.2-16H15z' fill='%23F6F2E9'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="showcase-assets/showcase.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Continuous Depth Backdrop Layer -->
+  <div class="texture-wash" aria-hidden="true"></div>
+  <div class="aurora-wash" id="auroraWash" aria-hidden="true"></div>
+  <div class="depth-glow-layer" id="depthGlowLayer" aria-hidden="true">
+    <span class="dg-blob dg-blob--1"></span>
+    <span class="dg-blob dg-blob--2"></span>
+    <span class="dg-blob dg-blob--3"></span>
+  </div>
+
+  <!-- Floating Glass Pill Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-pill" id="headerPill">
+      <a href="#scene0" class="brand-link" data-jump-scene="0" aria-label="Home">
+        <span class="brand-orb" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M4 6l4 12 4-9 4 9 4-12"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Web<em>folio</em></span>
+      </a>
+
+      <nav class="header-nav" id="chapterNav" aria-label="Chapters">
+        <button type="button" class="header-nav-btn is-active" data-jump-scene="0">Home</button>
+        <button type="button" class="header-nav-btn" data-jump-scene="1">3D View</button>
+        <button type="button" class="header-nav-btn" data-jump-scene="2">Studio</button>
+        <button type="button" class="header-nav-btn" data-jump-scene="3">Orbit</button>
+        <button type="button" class="header-nav-btn" data-jump-scene="4">All 14</button>
+        <button type="button" class="header-nav-btn" data-jump-scene="5">Process</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="pill-icon-btn theme-toggle" id="themeToggleBtn" aria-label="Switch color theme" title="Toggle Light / Dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+        <button type="button" class="pill-ghost-cta header-share-desktop" id="shareHubBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>Copy Link</span>
+        </button>
+        <button type="button" class="pill-dark-cta" id="headerWaBtn">
+          <span>WhatsApp</span>
+          <span class="cta-arrow-circle" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Edge Chapter Rail (Desktop) -->
+  <aside class="chapter-rail" id="chapterRail" aria-label="Scroll progress">
+    <button type="button" class="rail-dot is-active" data-jump-scene="0" aria-label="Chapter 1: Hero" title="Home"></button>
+    <button type="button" class="rail-dot" data-jump-scene="1" aria-label="Chapter 2: 3D Phone" title="3D View"></button>
+    <button type="button" class="rail-dot" data-jump-scene="2" aria-label="Chapter 3: Niche Studio" title="Studio"></button>
+    <button type="button" class="rail-dot" data-jump-scene="3" aria-label="Chapter 4: Floating Showcase" title="Orbit"></button>
+    <button type="button" class="rail-dot" data-jump-scene="4" aria-label="Chapter 5: All 14 Demos" title="All 14"></button>
+    <button type="button" class="rail-dot" data-jump-scene="5" aria-label="Chapter 6: How It Works" title="Process"></button>
+  </aside>
+
+  <!-- Invisible Scroll Runway (Desktop drives fixed 3D stage!) -->
+  <div class="scroll-runway" id="scrollRunway" aria-hidden="true"></div>
+
+  <!-- Fixed Full-Viewport 3D Cinema Stage (Desktop) / Normal Flow (Mobile) -->
+  <main class="stage-root" id="stageRoot">
+
+    <!-- ================= SCENE 0: POSTER HERO + 3D ARC DECK ================= -->
+    <section class="scene scene-0" id="scene0" aria-label="Featured portfolio showcase">
+      <svg class="hero-waves" id="heroWaves" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,120 C240,55 480,185 720,120 C960,55 1200,175 1440,105" />
+        <path d="M0,152 C290,98 540,210 810,140 C1060,78 1260,182 1440,132" />
+      </svg>
+
+      <div class="wrap hero-center" id="heroCenter">
+        <div class="sticker-row hero-anim" style="--d:0ms">
+          <span class="sticker sticker--pink">
+            <i class="sticker-dot" aria-hidden="true"></i>
+            <span id="heroEyebrowText">14 LIVE DEMOS</span>
+          </span>
+          <span class="sticker sticker--yellow">✦ MOBILE &amp; DESKTOP</span>
+        </div>
+
+        <h1 class="hero-title hero-anim" style="--d:60ms">
+          <span class="hero-line">Build fast.</span>
+          <span class="hero-line"><em class="grad-serif">Look rare.</em></span>
+          <span class="hero-line">Win <strong class="grad-sans">clients.</strong></span>
+        </h1>
+
+        <p class="hero-lead hero-anim" style="--d:120ms">
+          Live mobile-first websites for Events, Clinics, Builders &amp; Commerce. Scroll to fly through the showcase.
+        </p>
+
+        <div class="hero-cta-row hero-anim" style="--d:180ms">
+          <button type="button" class="btn-pill-dark" data-jump-scene="4">
+            <span>Browse All 14</span>
+            <span class="btn-pill-icon" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="btn-pill-glass" id="heroShareBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+            <span>Share Hub</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="arc-deck-wrap hero-anim" style="--d:240ms">
+        <div class="arc-deck" id="arcDeck" aria-label="Featured live websites"></div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 1: CENTERED 3D PHONE REVEAL (VOCLY-STYLE) ================= -->
+    <section class="scene scene-1" id="scene1" aria-label="3D phone showcase">
+      <div class="s1-stage" id="s1Stage">
+        <span class="radar-ring radar-ring--1" id="s1Ring1" aria-hidden="true"></span>
+        <span class="radar-ring radar-ring--2" id="s1Ring2" aria-hidden="true"></span>
+        <span class="radar-ring radar-ring--3" id="s1Ring3" aria-hidden="true"></span>
+
+        <!-- Flying Orbit Callout Pills -->
+        <div class="orbit-pill orbit-pill--tl" id="opTl">
+          <span class="op-dot" aria-hidden="true"></span>
+          <span><strong>390px</strong> Zero Overflow</span>
+        </div>
+        <div class="orbit-pill orbit-pill--tr" id="opTr">
+          <span>Desktop · Tablet · Phone</span>
+        </div>
+        <div class="orbit-pill orbit-pill--bl" id="opBl">
+          <span>WhatsApp Ready</span>
+        </div>
+        <div class="orbit-pill orbit-pill--br" id="opBr">
+          <span>LIVE DEMOS</span>
+        </div>
+
+        <button type="button" class="s1-side-cta" id="s1OpenBtn" aria-label="Open featured demo preview">
+          <span>Open Live Preview</span>
+          <span class="s1-side-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <div class="s1-center-heading" id="s1Heading">
+          <span class="eyebrow-tag">01 · Real Device Preview</span>
+          <h2>Crafted for <em class="grad-serif">every screen.</em></h2>
+        </div>
+
+        <div class="s1-phone-wrap" id="s1PhoneWrap">
+          <div class="phone-device" id="s1Phone">
+            <div class="phone-sheen" id="s1Sheen" aria-hidden="true"></div>
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-browser-bar">
+                <span class="pb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="pb-url" id="s1Url">lumiere-skin.demo</span>
+              </div>
+              <div class="phone-hero-media">
+                <img id="s1Img" src="clinics/lumiere-skin-clinic/images/hero-clinic.jpg" alt="Lumière Skin preview">
+                <span class="phone-style-tag" id="s1Style">Porcelain Sage</span>
+              </div>
+              <div class="phone-site-body">
+                <span class="phone-cat-eyebrow" id="s1Cat">Clinics</span>
+                <h3 class="phone-site-title" id="s1Title">Lumière Skin</h3>
+                <p class="phone-site-sub" id="s1Summary">MD profile, protocol drawer, before/after slider &amp; booking.</p>
+                <div class="phone-swatch-row" id="s1Swatches" aria-hidden="true"></div>
+                <div class="phone-mini-pills" id="s1Pills">
+                  <button type="button" class="mp-btn is-active" data-s1-demo="lumiere-skin">Clinics</button>
+                  <button type="button" class="mp-btn" data-s1-demo="noir-atelier">Events</button>
+                  <button type="button" class="mp-btn" data-s1-demo="aarohan-builders">Builders</button>
+                  <button type="button" class="mp-btn" data-s1-demo="palassh-flowers">D2C</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 2: INTERACTIVE NICHE STUDIO (VOCLY S2 STYLE) ================= -->
+    <section class="scene scene-2" id="scene2" aria-label="Interactive niche studio">
+      <div class="wrap s2-inner" id="s2Inner">
+        <div class="s2-head">
+          <div>
+            <span class="eyebrow-tag">02 · Interactive Studio</span>
+            <h2 class="sec-title">Switch niche. <em class="grad-serif">Feel the craft.</em></h2>
+          </div>
+          <div class="s2-tabs" id="s2Tabs" role="tablist" aria-label="Choose industry"></div>
+        </div>
+
+        <div class="s2-grid">
+          <div class="s2-preview-card" id="s2Card">
+            <div class="s2-card-media">
+              <img id="s2Img" src="noir-template/images/hero-noir.jpg" alt="Noir Atelier live site preview">
+              <span class="s2-card-badge" id="s2Badge">Obsidian Gold</span>
+            </div>
+            <div class="s2-card-bar">
+              <span id="s2Url">noir-atelier.demo</span>
+              <span id="s2Loc">Luxury</span>
+            </div>
+          </div>
+
+          <div class="s2-info-panel" id="s2Panel">
+            <div class="s2-info-top">
+              <span class="s2-niche-pill" id="s2NichePill">Events · 7 Live Demos</span>
+              <h3 id="s2Title">Noir Atelier</h3>
+              <p id="s2Desc">Horizontal lookbook, reviews &amp; FAQ accordion designed for wedding and gala stylists.</p>
+            </div>
+
+            <div class="s2-features" id="s2Features"></div>
+
+            <div class="s2-palette-strip">
+              <span class="s2-pal-label">Theme Palette</span>
+              <div class="s2-pal-dots" id="s2Swatches"></div>
+            </div>
+
+            <div class="s2-actions">
+              <button type="button" class="btn-pill-dark" id="s2OpenBtn">
+                <span id="s2OpenLabel">Open Live Preview</span>
+                <span class="btn-pill-icon" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn-pill-glass" id="s2FilterBtn">See all in niche</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 3: 3D FLOATING CARDS ORBIT (VOCLY CH.4 STYLE) ================= -->
+    <section class="scene scene-3" id="scene3" aria-label="3D floating website showcase">
+      <div class="s3-stage">
+        <div class="s3-center" id="s3Center">
+          <span class="eyebrow-tag">03 · Real Work · Real Variety</span>
+          <h2 class="s3-title">
+            14 live sites.<br>
+            <em class="grad-serif">Pick your style.</em>
+          </h2>
+          <p class="s3-sub">Tap any floating site to inspect live, or scroll up the full gallery sheet.</p>
+          <button type="button" class="btn-pill-dark btn-pill-sm" data-jump-scene="4">
+            <span>Open Full Gallery</span>
+            <span class="btn-pill-icon" aria-hidden="true">↓</span>
+          </button>
+        </div>
+
+        <div class="s3-orbit-layer" id="s3OrbitLayer"></div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 4: RISING FULL-SCREEN GALLERY SHEET ================= -->
+    <section class="scene scene-4 sheet-scene" id="scene4" aria-label="All 14 website demos">
+      <div class="sheet-viewport" id="galleryViewport">
+        <div class="sheet-inner" id="galleryInner">
+        <div class="wrap sheet-pad">
+          <div class="gallery-head">
+            <span class="eyebrow-tag">04 · Complete Gallery</span>
+            <h2 class="sec-title">All designs. <em class="grad-serif">Filter &amp; preview.</em></h2>
+          </div>
+
+          <div class="filter-bar" id="filterDock">
+            <div class="category-rail" id="categoryRail" role="tablist" aria-label="Categories"></div>
+            <div class="filter-right">
+              <div class="tone-rail" id="toneRail" role="group" aria-label="Style tone"></div>
+              <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="search" class="search-input" id="searchInput" placeholder="Search… (/)" aria-label="Search websites">
+                <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-meta-bar">
+            <span class="gallery-status" id="galleryStatus"><strong>14</strong> / 14</span>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button type="button" class="share-filter-link" id="shareFilteredBtn">Share filter</button>
+              <button type="button" class="share-filter-link share-filter-link--dark" data-jump-scene="5">How It Works ↓</button>
+            </div>
+          </div>
+
+          <div class="demo-grid" id="demoGrid"></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 5: RISING PROCESS + CTA + FOOTER SHEET ================= -->
+    <section class="scene scene-5 sheet-scene sheet-scene--tint" id="scene5" aria-label="How it works and footer">
+      <div class="sheet-viewport" id="processViewport">
+        <div class="sheet-inner" id="processInner">
+        <div class="wrap sheet-pad sheet-pad--process">
+          <div class="process-head">
+            <span class="eyebrow-tag">05 · How It Works</span>
+            <h2 class="sec-title">Simple steps. <em class="grad-serif">Built for you.</em></h2>
+            <p class="sec-lead sec-lead--center">
+              Pick a layout you like, share your brand details, and launch a fast mobile-first website ready for WhatsApp leads.
+            </p>
+          </div>
+
+          <div class="bento-3">
+            <article class="b-card">
+              <span class="b-ico" aria-hidden="true">01</span>
+              <span class="b-step">STEP ONE</span>
+              <h3>Pick a Style</h3>
+              <p class="b-sub">Browse Events, Clinics, Builders or Commerce and shortlist your favorite layout.</p>
+              <ul class="b-list">
+                <li>Live desktop, tablet &amp; 390px view</li>
+                <li>Light, dark &amp; 3D interactive styles</li>
+                <li>Tested across real phone widths</li>
+              </ul>
+            </article>
+
+            <article class="b-card">
+              <span class="b-ico b-ico--grad" aria-hidden="true">02</span>
+              <span class="b-step">STEP TWO</span>
+              <h3>Share Brand &amp; Photos</h3>
+              <p class="b-sub">Send your business name, services, photos, city and WhatsApp number.</p>
+              <ul class="b-list">
+                <li>Custom color palette &amp; typography</li>
+                <li>Tailored copy, reviews &amp; FAQ</li>
+                <li>Direct WhatsApp enquiry flow</li>
+              </ul>
+            </article>
+
+            <article class="b-card">
+              <span class="b-ico b-ico--aura" aria-hidden="true">03</span>
+              <span class="b-step">STEP THREE</span>
+              <h3>Launch Live</h3>
+              <p class="b-sub">Go live on your own domain, ready to share on Instagram, Google &amp; WhatsApp.</p>
+              <ul class="b-list">
+                <li>Fast static or Next.js deployment</li>
+                <li>Clean WhatsApp preview cards</li>
+                <li>Simple updates whenever needed</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="cta-banner">
+            <div class="cta-banner-copy">
+              <span class="eyebrow-tag eyebrow-tag--light">Start a Project</span>
+              <h3>Need a website like these?</h3>
+              <p>Tell me your business type and which demo stood out. I’ll reply on WhatsApp.</p>
+            </div>
+            <div class="cta-banner-actions">
+              <button type="button" class="btn-banner-white" id="bentoWaBtn">
+                <span>Message on WhatsApp</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn-banner-ghost" id="bentoShareBtn">Copy Hub Link</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="wrap footer-grid">
+            <div class="footer-brand-col">
+              <a href="#scene0" class="brand-link" data-jump-scene="0" aria-label="Home">
+                <span class="brand-orb" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <path d="M4 6l4 12 4-9 4 9 4-12"/>
+                  </svg>
+                </span>
+                <span class="brand-wordmark">Web<em>folio</em></span>
+              </a>
+              <p>Mobile-first website demos built to convert visitors into WhatsApp enquiries.</p>
+              <div class="footer-chips" id="footerCatChips"></div>
+            </div>
+
+            <div class="footer-col">
+              <h4>Categories</h4>
+              <button type="button" data-cat-jump="events">Event Decorators</button>
+              <button type="button" data-cat-jump="clinics">Skin &amp; Dental Clinics</button>
+              <button type="button" data-cat-jump="builders">Real Estate Builders</button>
+              <button type="button" data-cat-jump="ecommerce">E-Commerce Apps</button>
+            </div>
+
+            <div class="footer-col">
+              <h4>Quick Actions</h4>
+              <button type="button" data-jump-scene="0">Back to Top</button>
+              <button type="button" data-jump-scene="1">3D Device View</button>
+              <button type="button" data-jump-scene="4">Browse All 14</button>
+              <button type="button" id="footerShareBtn">Copy Share Link</button>
+              <button type="button" id="footerWaBtn">Message on WhatsApp</button>
+            </div>
+          </div>
+
+          <div class="wrap footer-bottom">
+            <span>© <span id="footerYear">2026</span> Webfolio · Crafted for real clients.</span>
+            <button type="button" class="back-top-link" data-jump-scene="0">Back to top ↑</button>
+          </div>
+
+          <div class="footer-watermark" aria-hidden="true">Web<em>folio</em></div>
+        </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PREVIEW STUDIO MODAL ===================== -->
+  <div class="preview-backdrop" id="previewBackdrop" role="dialog" aria-modal="true" aria-labelledby="previewTitle" aria-hidden="true">
+    <div class="preview-sheet">
+      <div class="preview-toolbar">
+        <div class="preview-left">
+          <button type="button" class="preview-close-btn" id="previewCloseBtn" aria-label="Close preview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Back
+          </button>
+          <div class="preview-title-box">
+            <div class="preview-title" id="previewTitle">Title</div>
+            <div class="preview-subtitle" id="previewSubtitle">Style</div>
+          </div>
+        </div>
+
+        <div class="viewport-switcher" id="viewportSwitcher" role="group" aria-label="Viewport">
+          <button type="button" class="vp-btn is-active" data-vp="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" class="vp-btn" data-vp="tablet" aria-pressed="false">Tablet</button>
+          <button type="button" class="vp-btn" data-vp="mobile" aria-pressed="false">390px</button>
+        </div>
+
+        <div class="preview-right">
+          <button type="button" class="preview-nav-btn" id="previewPrevBtn" aria-label="Previous demo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="preview-nav-btn" id="previewNextBtn" aria-label="Next demo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <a class="preview-nav-btn" id="previewOpenTab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open new tab" title="Open new tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <button type="button" class="btn-wa-pill preview-cta-wa" id="previewWaBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/>
+            </svg>
+            <span class="preview-cta-label">Enquire</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="previewStage">
+        <div class="iframe-shell" id="iframeShell" data-viewport="desktop">
+          <div class="iframe-loader" id="iframeLoader">
+            <div class="spinner" aria-hidden="true"></div>
+          </div>
+          <iframe class="preview-iframe" id="previewIframe" title="Live preview"></iframe>
+        </div>
+        <div class="live-case-shell" id="liveCaseShell" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== QUICK ENQUIRY DIALOG ===================== -->
+  <div class="enquiry-backdrop" id="enquiryBackdrop" role="dialog" aria-modal="true" aria-labelledby="enquiryTitle" aria-hidden="true">
+    <div class="enquiry-dialog">
+      <div class="enquiry-dialog-head">
+        <h3 id="enquiryTitle">Enquire</h3>
+        <button type="button" class="preview-nav-btn" id="enquiryCloseBtn" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <textarea class="enquiry-textarea" id="enquiryMessage" aria-label="Message"></textarea>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn-pill-dark" id="enquiryWaLaunchBtn" style="flex:1">Open WhatsApp</button>
+        <button type="button" class="btn-pill-glass" id="enquiryCopyBtn">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="showcase-assets/showcase-data.js"></script>
+  <script src="showcase-assets/showcase.js"></script>
+</body>
+</html>
