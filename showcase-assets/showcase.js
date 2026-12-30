@@ -164,10 +164,181 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
   const cleanDigits = (s) => String(s || "").replace(/\D/g, "");
+  const isReducedMotion = () =>
+    Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const isDesktopStage = () =>
-    window.innerWidth >= 920 &&
-    !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    window.innerWidth >= 920 && !isReducedMotion();
+  const isMobileAnim = () =>
+    window.innerWidth < 920 && !isReducedMotion();
   const isFinePointer = () => window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+
+  let mobileObserver = null;
+  let deckTicking = false;
+  let lastStageMode = "";
+
+  function clearStageInlineStyles() {
+    [
+      "#heroWaves", "#heroCenter", "#s1Phone", "#s1Sheen",
+      "#s1Ring1", "#s1Ring2", "#s1Ring3", "#s1Heading",
+      "#opTl", "#opTr", "#opBl", "#opBr",
+      "#s2Card", "#s2Panel", "#s3Center"
+    ].forEach((sel) => {
+      const el = $(sel);
+      if (el) { el.style.transform = ""; el.style.opacity = ""; }
+    });
+    $$(".arc-card").forEach((c) => {
+      c.style.transform = "";
+      ["--stx", "--sty", "--srx", "--sry", "--srz"].forEach((v) => c.style.removeProperty(v));
+    });
+    $$(".s3-card").forEach((c) => { c.style.transform = ""; c.style.opacity = ""; });
+  }
+
+  function disableMobileAnim() {
+    document.documentElement.classList.remove("js-mobile-anim");
+    if (mobileObserver) { mobileObserver.disconnect(); mobileObserver = null; }
+  }
+
+  function updateMobileDeckTilt() {
+    const deck = $("#arcDeck");
+    if (!deck || !isMobileAnim()) return;
+    const cards = $$(".arc-card", deck);
+    if (!cards.length) return;
+    const dr = deck.getBoundingClientRect();
+    const deckMid = dr.left + dr.width / 2;
+    const span = Math.max(180, dr.width * 0.62);
+    cards.forEach((c) => {
+      const cr = c.getBoundingClientRect();
+      const mid = cr.left + cr.width / 2;
+      const d = clamp((mid - deckMid) / span, -1.2, 1.2);
+      const absD = Math.abs(d);
+      const sc = lerp(1.0, 0.90, clamp(absD, 0, 1));
+      const ry = clamp(-d * 14, -15, 15);
+      const ty = clamp(absD * 10, 0, 12);
+      c.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) rotateY(${ry.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+    });
+  }
+
+  function setupMobileReveals() {
+    if (!isMobileAnim() || !("IntersectionObserver" in window)) {
+      disableMobileAnim();
+      return;
+    }
+    document.documentElement.classList.add("js-mobile-anim");
+    if (!mobileObserver) {
+      mobileObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("m-in");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+    }
+
+    const targets = [
+      ...$$(".s1-center-heading, .s2-head, .s3-center, .gallery-head, .filter-bar, .process-head, .cta-banner, .footer-grid"),
+      ...$$(".s3-card"),
+      ...$$(".demo-card"),
+      ...$$(".b-card")
+    ];
+    targets.forEach((el, idx) => {
+      const isS3 = el.classList.contains("s3-card");
+      if (!isS3 && !el.classList.contains("m-reveal")) {
+        el.classList.add("m-reveal");
+        const delay = el.classList.contains("demo-card")
+          ? (idx % 2) * 70
+          : el.classList.contains("b-card")
+            ? (idx % 3) * 85
+            : 0;
+        if (delay) el.style.setProperty("--md", `${delay}ms`);
+      }
+      if (!el.classList.contains("m-in")) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+          el.classList.add("m-in");
+        } else {
+          mobileObserver.observe(el);
+        }
+      }
+    });
+  }
+
+  function applyMobileTimeline() {
+    const vh = Math.max(480, window.innerHeight);
+
+    // Scene 0: gentle hero lift + wave drift on vertical scroll
+    const s0 = $("#scene0");
+    if (s0) {
+      const r0 = s0.getBoundingClientRect();
+      const out0 = clamp(-r0.top / Math.max(1, r0.height * 0.85), 0, 1);
+      const hc = $("#heroCenter");
+      if (hc) {
+        hc.style.transform = `translate3d(0, ${(-out0 * 34).toFixed(1)}px, 0) scale(${lerp(1, 0.94, out0).toFixed(3)})`;
+        hc.style.opacity = lerp(1, 0.55, out0).toFixed(3);
+      }
+      const hw = $("#heroWaves");
+      if (hw) hw.style.transform = `translate3d(${(-out0 * 52).toFixed(1)}px, ${(-out0 * 14).toFixed(1)}px, 0)`;
+    }
+
+    // Scene 1: continuous 3D phone reveal + sheen + radar rings
+    const s1 = $("#scene1");
+    if (s1) {
+      const r1 = s1.getBoundingClientRect();
+      const p1 = clamp((vh - r1.top) / Math.max(1, vh + r1.height), 0, 1);
+      const phone = $("#s1Phone");
+      if (phone) {
+        const ry = lerp(-17, 15, p1);
+        const rx = lerp(15, -6, p1);
+        const rz = lerp(-2.4, 2.0, p1);
+        const sc = lerp(0.87, 1.04, Math.sin(p1 * Math.PI));
+        const ty = lerp(24, -14, p1);
+        phone.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      }
+      const sheen = $("#s1Sheen");
+      if (sheen) {
+        sheen.style.opacity = (0.22 + Math.sin(p1 * Math.PI) * 0.62).toFixed(2);
+      }
+      const ringScale = lerp(0.78, 1.08, p1);
+      ["#s1Ring1", "#s1Ring2", "#s1Ring3"].forEach((sel, idx) => {
+        const el = $(sel);
+        if (el) el.style.transform = `scale(${(ringScale + idx * 0.03).toFixed(3)})`;
+      });
+    }
+
+    // Scene 2: niche studio preview card & panel 3D tilt-in
+    const s2 = $("#scene2");
+    if (s2) {
+      const r2 = s2.getBoundingClientRect();
+      const in2 = smoothstep(vh * 0.98, vh * 0.22, r2.top);
+      const card = $("#s2Card");
+      if (card) {
+        card.style.transform = `perspective(960px) translate3d(0, ${((1 - in2) * 32).toFixed(1)}px, 0) rotateX(${((1 - in2) * 11).toFixed(2)}deg) scale(${lerp(0.93, 1, in2).toFixed(3)})`;
+      }
+      const panel = $("#s2Panel");
+      if (panel) {
+        panel.style.transform = `translate3d(0, ${((1 - in2) * 40).toFixed(1)}px, 0)`;
+      }
+    }
+
+    // Scene 3: opposing vertical parallax drift across 2-column grid
+    const s3 = $("#scene3");
+    if (s3) {
+      const r3 = s3.getBoundingClientRect();
+      const p3 = clamp((vh - r3.top) / Math.max(1, vh + r3.height), 0, 1);
+      $$(".s3-card").forEach((card, i) => {
+        const dir = i % 2 === 0 ? -1 : 1;
+        const ty = (p3 - 0.5) * 26 * dir;
+        const rot = dir * lerp(2.2, -1.6, p3);
+        card.style.opacity = "";
+        card.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      });
+    }
+
+    updateMobileDeckTilt();
+  }
 
   function getCatIcon(name) {
     const map = {
@@ -470,6 +641,8 @@
     if (isDesktopStage()) {
       measureTimeline(true);
       requestTick();
+    } else {
+      setupMobileReveals();
     }
   }
 
@@ -501,7 +674,18 @@
     if (blobs[1]) blobs[1].style.transform = `translate3d(${(-p * 160).toFixed(1)}px, ${(Math.cos(p * 5) * 50).toFixed(1)}px, 0)`;
     if (blobs[2]) blobs[2].style.transform = `translate3d(${(Math.sin(p * 4) * 90).toFixed(1)}px, ${(-p * 80).toFixed(1)}px, 0)`;
 
-    if (!isDesktopStage()) {
+    const mode = isDesktopStage() ? "desktop" : isMobileAnim() ? "mobile" : "reduced";
+    if (mode !== lastStageMode) {
+      lastStageMode = mode;
+      clearStageInlineStyles();
+      if (mode === "mobile") {
+        setupMobileReveals();
+      } else {
+        disableMobileAnim();
+      }
+    }
+
+    if (mode !== "desktop") {
       [0, 1, 2, 3, 4, 5].forEach((i) => {
         const s = $(`#scene${i}`);
         if (s) { s.style.opacity = ""; s.style.visibility = ""; s.style.transform = ""; s.style.pointerEvents = ""; }
@@ -509,6 +693,9 @@
       const gi = $("#galleryInner"), pi = $("#processInner");
       if (gi) gi.style.transform = "";
       if (pi) pi.style.transform = "";
+      if (mode === "mobile") {
+        applyMobileTimeline();
+      }
       return;
     }
 
@@ -871,7 +1058,35 @@
     });
     window.addEventListener("popstate", () => { if ($("#previewBackdrop").classList.contains("is-open")) closePreview(true); });
     window.addEventListener("scroll", requestTick, { passive: true });
-    window.addEventListener("resize", () => { measureTimeline(); requestTick(); }, { passive: true });
+    window.addEventListener("resize", () => {
+      if (isDesktopStage()) {
+        disableMobileAnim();
+        measureTimeline();
+      } else {
+        setupMobileReveals();
+      }
+      requestTick();
+    }, { passive: true });
+    if (window.matchMedia) {
+      const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const onMotionChange = () => {
+        clearStageInlineStyles();
+        if (isDesktopStage()) { disableMobileAnim(); measureTimeline(); }
+        else { setupMobileReveals(); }
+        requestTick();
+      };
+      if (mqReduce.addEventListener) mqReduce.addEventListener("change", onMotionChange);
+      else if (mqReduce.addListener) mqReduce.addListener(onMotionChange);
+    }
+    $("#arcDeck")?.addEventListener("scroll", () => {
+      if (!deckTicking) {
+        deckTicking = true;
+        requestAnimationFrame(() => {
+          deckTicking = false;
+          updateMobileDeckTilt();
+        });
+      }
+    }, { passive: true });
 
     measureTimeline();
     applyTimeline();
