@@ -193,6 +193,60 @@
     $$(".s3-card").forEach((c) => { c.style.transform = ""; c.style.opacity = ""; });
   }
 
+  const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  const loadedScenes = new Set();
+
+  function loadLazyImg(img) {
+    if (!img || !img.dataset.src) return;
+    const src = img.dataset.src;
+    img.removeAttribute("data-src");
+    img.src = src;
+  }
+
+  function loadSceneImages(sceneIdx) {
+    const idx = Number(sceneIdx);
+    if (loadedScenes.has(idx)) return;
+    loadedScenes.add(idx);
+    const el = $(`#scene${idx}`);
+    if (!el) return;
+    $$("img[data-src]", el).forEach(loadLazyImg);
+  }
+
+  let lazyObserver = null;
+  function setupLazyImages() {
+    if (!("IntersectionObserver" in window)) {
+      [1, 2, 3, 4].forEach(loadSceneImages);
+      return;
+    }
+    if (lazyObserver) { lazyObserver.disconnect(); lazyObserver = null; }
+    if (isDesktopStage()) return;
+
+    lazyObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const target = entry.target;
+          if (target.tagName === "IMG") {
+            loadLazyImg(target);
+          } else if (target.id === "scene1" || target.id === "scene2" || target.id === "scene3") {
+            loadSceneImages(target.id.replace("scene", ""));
+          }
+          obs.unobserve(target);
+        });
+      },
+      { rootMargin: "400px 0px" }
+    );
+
+    ["#scene1", "#scene2", "#scene3"].forEach((sel) => {
+      const el = $(sel);
+      if (el && !loadedScenes.has(Number(sel.slice(-1)))) lazyObserver.observe(el);
+    });
+    $$("#demoGrid img[data-src]").forEach((img) => {
+      if (loadedScenes.has(4)) loadLazyImg(img);
+      else lazyObserver.observe(img);
+    });
+  }
+
   function disableMobileAnim() {
     document.documentElement.classList.remove("js-mobile-anim");
     if (mobileObserver) { mobileObserver.disconnect(); mobileObserver = null; }
@@ -419,6 +473,8 @@
 
   function jumpToScene(idx) {
     const i = clamp(Number(idx) || 0, 0, 5);
+    if (i >= 1 && i <= 4) loadSceneImages(i);
+    if (i === 4) { loadSceneImages(1); loadSceneImages(2); loadSceneImages(3); }
     if (isDesktopStage()) {
       measureTimeline();
       const targets = [0, marks.s1Peak, marks.s2Peak, marks.s3Peak, marks.s4Start, marks.s5Start];
@@ -452,7 +508,7 @@
           <button type="button" class="arc-card" data-preview-id="${esc(d.id)}"
             style="--ty:${pose.ty}px;--rot:${pose.rot}deg;z-index:${pose.z}"
             aria-label="Preview ${esc(d.title)}">
-            <img src="${esc(d.thumbnail)}" alt="${esc(d.title)}" loading="eager" decoding="async">
+            <img src="${esc(d.thumbnail)}" alt="${esc(d.title)}" loading="eager" fetchpriority="high" decoding="async">
             <span class="arc-card-inner">
               <span class="arc-top">
                 <span>
@@ -468,14 +524,21 @@
       .join("");
   }
 
-  function applyS1Demo(demoId) {
+  function applyS1Demo(demoId, forceLoad = false) {
     const d = DEMOS.find((x) => x.id === demoId) || DEMOS[0];
     if (!d) return;
     state.s1DemoId = d.id;
     const img = $("#s1Img");
     if (img) {
-      img.style.opacity = "0.2";
-      setTimeout(() => { img.src = d.thumbnail; img.alt = d.title; img.style.opacity = "1"; }, 110);
+      if (forceLoad || loadedScenes.has(1)) {
+        loadedScenes.add(1);
+        img.removeAttribute("data-src");
+        img.style.opacity = "0.2";
+        setTimeout(() => { img.src = d.thumbnail; img.alt = d.title; img.style.opacity = "1"; }, 110);
+      } else {
+        img.dataset.src = d.thumbnail;
+        img.alt = d.title;
+      }
     }
     $("#s1Url").textContent = d.displayUrl;
     $("#s1Style").textContent = d.styleBadge;
@@ -492,18 +555,25 @@
     wrap.innerHTML = S2_PICKS.map(
       (p) => `<button type="button" class="s2-tab${state.s2Cat === p.cat ? " is-active" : ""}" data-s2-cat="${p.cat}" data-s2-demo="${p.demoId}" role="tab" aria-selected="${state.s2Cat === p.cat}">${esc(p.label)}</button>`
     ).join("");
-    applyS2Demo(state.s2Cat, state.s2DemoId);
+    applyS2Demo(state.s2Cat, state.s2DemoId, false);
   }
 
-  function applyS2Demo(cat, demoId) {
+  function applyS2Demo(cat, demoId, forceLoad = true) {
     const d = DEMOS.find((x) => x.id === demoId) || DEMOS.find((x) => x.category === cat) || DEMOS[0];
     if (!d) return;
     state.s2Cat = cat;
     state.s2DemoId = d.id;
     const img = $("#s2Img");
     if (img) {
-      img.style.opacity = "0.25";
-      setTimeout(() => { img.src = d.thumbnail; img.alt = d.title; img.style.opacity = "1"; }, 110);
+      if (forceLoad || loadedScenes.has(2)) {
+        loadedScenes.add(2);
+        img.removeAttribute("data-src");
+        img.style.opacity = "0.25";
+        setTimeout(() => { img.src = d.thumbnail; img.alt = d.title; img.style.opacity = "1"; }, 110);
+      } else {
+        img.dataset.src = d.thumbnail;
+        img.alt = d.title;
+      }
     }
     $("#s2Badge").textContent = d.styleBadge;
     $("#s2Url").textContent = d.displayUrl;
@@ -536,7 +606,7 @@
       return `
         <button type="button" class="s3-card" data-preview-id="${esc(d.id)}" data-orbit-idx="${i}"
           style="${pos};z-index:${2 + (i % 3)}" aria-label="Preview ${esc(d.title)}">
-          <img src="${esc(d.thumbnail)}" alt="${esc(d.title)}" loading="eager" decoding="async">
+          <img src="${BLANK_IMG}" data-src="${esc(d.thumbnail)}" alt="${esc(d.title)}" loading="lazy" decoding="async">
           <span class="s3-card-meta">
             <strong>${esc(d.title)}</strong>
             <span>${esc(d.categoryLabel)}</span>
@@ -609,7 +679,7 @@
         return `
           <article class="demo-card" data-demo-id="${esc(d.id)}">
             <div class="photo-frame" data-preview-id="${esc(d.id)}" role="button" tabindex="0" aria-label="Preview ${esc(d.title)}">
-              <img src="${esc(d.thumbnail)}" alt="${esc(d.thumbnailAlt)}" loading="eager" decoding="async">
+              <img src="${loadedScenes.has(4) ? esc(d.thumbnail) : BLANK_IMG}"${loadedScenes.has(4) ? "" : ` data-src="${esc(d.thumbnail)}"`} alt="${esc(d.thumbnailAlt)}" loading="lazy" decoding="async">
               <div class="frame-spotlight" aria-hidden="true"></div>
               <div class="frame-scrim" aria-hidden="true"></div>
               <span class="${badgeCls}">${esc(d.styleBadge)}</span>
@@ -643,6 +713,7 @@
       requestTick();
     } else {
       setupMobileReveals();
+      setupLazyImages();
     }
   }
 
@@ -680,8 +751,10 @@
       clearStageInlineStyles();
       if (mode === "mobile") {
         setupMobileReveals();
+        setupLazyImages();
       } else {
         disableMobileAnim();
+        setupLazyImages();
       }
     }
 
@@ -698,6 +771,12 @@
       }
       return;
     }
+
+    // Lazy-load images just before each desktop scene enters view (never at y=0)
+    if (y > 40) loadSceneImages(1);
+    if (y >= m.s2Start - m.vh * 0.45) loadSceneImages(2);
+    if (y >= m.s3Start - m.vh * 0.45) loadSceneImages(3);
+    if (y >= m.s4RiseStart - m.vh * 0.55) loadSceneImages(4);
 
     // Active chapter indicator (exact pixel boundaries)
     let activeIdx = 0;
@@ -982,10 +1061,10 @@
       }
 
       const s1Btn = e.target.closest("[data-s1-demo]");
-      if (s1Btn) { applyS1Demo(s1Btn.dataset.s1Demo); return; }
+      if (s1Btn) { applyS1Demo(s1Btn.dataset.s1Demo, true); return; }
 
       const s2Tab = e.target.closest("[data-s2-cat]");
-      if (s2Tab) { applyS2Demo(s2Tab.dataset.s2Cat, s2Tab.dataset.s2Demo); return; }
+      if (s2Tab) { applyS2Demo(s2Tab.dataset.s2Cat, s2Tab.dataset.s2Demo, true); return; }
 
       const pv = e.target.closest("[data-preview-id]");
       if (pv) { openPreview(pv.dataset.previewId); return; }
