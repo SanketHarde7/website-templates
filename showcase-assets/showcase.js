@@ -433,7 +433,7 @@
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", next === "dark" ? "#0B0B10" : "#F6F2E9");
+    if (meta) meta.setAttribute("content", next === "dark" ? "#08080D" : "#F6F2E9");
     try { localStorage.setItem("hub-theme", next); } catch (_) {}
     showToast(next === "dark" ? "Obsidian dark theme" : "Cream editorial theme");
   }
